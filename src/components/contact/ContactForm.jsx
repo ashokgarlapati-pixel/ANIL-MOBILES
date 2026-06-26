@@ -31,7 +31,15 @@ export default function ContactForm() {
     setStatus('loading');
 
     // Save query to localStorage
-    const queries = JSON.parse(localStorage.getItem('teja_queries') || '[]');
+    let queries = [];
+    try {
+      const stored = localStorage.getItem('teja_queries');
+      queries = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(queries)) queries = [];
+    } catch (e) {
+      console.error("Error parsing teja_queries from localStorage:", e);
+      queries = [];
+    }
     const newQuery = {
       id: 'q-' + Date.now(),
       name: formData.name,

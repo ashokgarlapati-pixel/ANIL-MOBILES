@@ -8,26 +8,11 @@ export default function FashionHero() {
   const titleRef = useRef(null);
 
   useEffect(() => {
-    // Splits characters and staggers entrance
     if (titleRef.current) {
-      const chars = titleRef.current.innerText.split('');
-      titleRef.current.innerHTML = '';
-      chars.forEach((c) => {
-        const span = document.createElement('span');
-        span.innerText = c === ' ' ? '\u00A0' : c;
-        span.className = 'inline-block opacity-0 translate-y-8 scale-95';
-        titleRef.current.appendChild(span);
-      });
-
-      gsap.to(titleRef.current.children, {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        stagger: 0.03,
-        duration: 1.0,
-        ease: 'power3.out',
-        delay: 0.4,
-      });
+      gsap.fromTo(titleRef.current,
+        { opacity: 0, y: 30, scale: 0.98 },
+        { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'power3.out', delay: 0.4 }
+      );
     }
   }, []);
 

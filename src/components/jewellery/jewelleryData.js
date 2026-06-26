@@ -153,12 +153,20 @@ const defaultJewellery = [
   }
 ];
 
+let parsedJewellery = defaultJewellery;
 if (typeof window !== 'undefined') {
-  if (!localStorage.getItem('teja_jewelleryData')) {
-    localStorage.setItem('teja_jewelleryData', JSON.stringify(defaultJewellery));
+  try {
+    const stored = localStorage.getItem('teja_jewelleryData');
+    if (stored) {
+      parsedJewellery = JSON.parse(stored);
+    } else {
+      localStorage.setItem('teja_jewelleryData', JSON.stringify(defaultJewellery));
+    }
+  } catch (e) {
+    console.error("Error parsing jewelleryData from localStorage, resetting to defaults:", e);
+    localStorage.removeItem('teja_jewelleryData');
+    parsedJewellery = defaultJewellery;
   }
 }
 
-export const jewelleryData = typeof window !== 'undefined'
-  ? JSON.parse(localStorage.getItem('teja_jewelleryData') || JSON.stringify(defaultJewellery))
-  : defaultJewellery;
+export const jewelleryData = parsedJewellery;

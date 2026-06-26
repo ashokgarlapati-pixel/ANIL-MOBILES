@@ -240,12 +240,20 @@ const defaultFurniture = [
   }
 ];
 
+let parsedFurniture = defaultFurniture;
 if (typeof window !== 'undefined') {
-  if (!localStorage.getItem('teja_furnitureData')) {
-    localStorage.setItem('teja_furnitureData', JSON.stringify(defaultFurniture));
+  try {
+    const stored = localStorage.getItem('teja_furnitureData');
+    if (stored) {
+      parsedFurniture = JSON.parse(stored);
+    } else {
+      localStorage.setItem('teja_furnitureData', JSON.stringify(defaultFurniture));
+    }
+  } catch (e) {
+    console.error("Error parsing furnitureData from localStorage, resetting to defaults:", e);
+    localStorage.removeItem('teja_furnitureData');
+    parsedFurniture = defaultFurniture;
   }
 }
 
-export const furnitureData = typeof window !== 'undefined'
-  ? JSON.parse(localStorage.getItem('teja_furnitureData') || JSON.stringify(defaultFurniture))
-  : defaultFurniture;
+export const furnitureData = parsedFurniture;

@@ -93,14 +93,41 @@ export default function ElectronicsHero() {
 
         {/* Electric Spark Headline */}
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-white/5 leading-[1.1] uppercase tracking-wide mb-8 max-w-3xl">
-          {headline.split("").map((char, idx) => (
-            <span
-              key={idx}
-              ref={(el) => (charsRef.current[idx] = el)}
-              className="inline-block whitespace-pre opacity-0"
-              style={{ textShadow: 'none' }}
-            >
-              {char}
+          {headline.split(" ").map((word, wordIdx, wordArr) => (
+            <span key={wordIdx} className="inline-block whitespace-nowrap">
+              {word.split("").map((char, charIdx) => {
+                let globalIdx = 0;
+                for (let i = 0; i < wordIdx; i++) {
+                  globalIdx += wordArr[i].length + 1; // +1 for the space
+                }
+                globalIdx += charIdx;
+                return (
+                  <span
+                    key={charIdx}
+                    ref={(el) => (charsRef.current[globalIdx] = el)}
+                    className="inline-block opacity-0"
+                    style={{ textShadow: 'none' }}
+                  >
+                    {char}
+                  </span>
+                );
+              })}
+              {/* Space after word */}
+              {wordIdx < wordArr.length - 1 && (
+                <span 
+                  ref={(el) => {
+                    let globalIdx = 0;
+                    for (let i = 0; i < wordIdx; i++) {
+                      globalIdx += wordArr[i].length + 1;
+                    }
+                    globalIdx += word.length;
+                    charsRef.current[globalIdx] = el;
+                  }}
+                  className="inline-block opacity-0"
+                >
+                  &nbsp;
+                </span>
+              )}
             </span>
           ))}
         </h1>

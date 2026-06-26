@@ -213,19 +213,38 @@ const defaultLimitedDeals = [
   }
 ];
 
+let parsedOffers = defaultOffers;
+let parsedLimitedDeals = defaultLimitedDeals;
+
 if (typeof window !== 'undefined') {
-  if (!localStorage.getItem('teja_offersData')) {
-    localStorage.setItem('teja_offersData', JSON.stringify(defaultOffers));
+  // Parse offersData
+  try {
+    const storedOffers = localStorage.getItem('teja_offersData');
+    if (storedOffers) {
+      parsedOffers = JSON.parse(storedOffers);
+    } else {
+      localStorage.setItem('teja_offersData', JSON.stringify(defaultOffers));
+    }
+  } catch (e) {
+    console.error("Error parsing offersData from localStorage, resetting to defaults:", e);
+    localStorage.removeItem('teja_offersData');
+    parsedOffers = defaultOffers;
   }
-  if (!localStorage.getItem('teja_limitedDeals')) {
-    localStorage.setItem('teja_limitedDeals', JSON.stringify(defaultLimitedDeals));
+
+  // Parse limitedDeals
+  try {
+    const storedDeals = localStorage.getItem('teja_limitedDeals');
+    if (storedDeals) {
+      parsedLimitedDeals = JSON.parse(storedDeals);
+    } else {
+      localStorage.setItem('teja_limitedDeals', JSON.stringify(defaultLimitedDeals));
+    }
+  } catch (e) {
+    console.error("Error parsing limitedDeals from localStorage, resetting to defaults:", e);
+    localStorage.removeItem('teja_limitedDeals');
+    parsedLimitedDeals = defaultLimitedDeals;
   }
 }
 
-export const offersData = typeof window !== 'undefined'
-  ? JSON.parse(localStorage.getItem('teja_offersData') || JSON.stringify(defaultOffers))
-  : defaultOffers;
-
-export const limitedDeals = typeof window !== 'undefined'
-  ? JSON.parse(localStorage.getItem('teja_limitedDeals') || JSON.stringify(defaultLimitedDeals))
-  : defaultLimitedDeals;
+export const offersData = parsedOffers;
+export const limitedDeals = parsedLimitedDeals;

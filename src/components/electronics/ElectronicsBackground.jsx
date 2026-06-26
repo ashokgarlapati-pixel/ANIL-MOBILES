@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { Stars } from '@react-three/drei';
 import * as THREE from 'three';
 
-export default function ElectronicsBackground() {
+export default function ElectronicsBackground({ isLightTheme }) {
   const pointsRef = useRef(null);
   const plasmaRef = useRef(null);
   const teslaRef = useRef(null);
@@ -131,15 +131,17 @@ export default function ElectronicsBackground() {
       <directionalLight position={[0, -5, 0]} intensity={0.2} color="#e6c35c" />
 
       {/* Dynamic Star backdrop */}
-      <Stars 
-        radius={110} 
-        depth={50} 
-        count={2000} 
-        factor={5.0} 
-        saturation={0.5} 
-        fade 
-        speed={1.0} 
-      />
+      {!isLightTheme && (
+        <Stars 
+          radius={110} 
+          depth={50} 
+          count={2000} 
+          factor={5.0} 
+          saturation={0.5} 
+          fade 
+          speed={1.0} 
+        />
+      )}
 
       {/* Volumetric Purple/White Light Shafts */}
       <mesh 

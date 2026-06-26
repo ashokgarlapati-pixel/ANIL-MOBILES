@@ -38,7 +38,7 @@ function MobilesScene() {
       <ambientLight intensity={0.3} />
       <pointLight position={[3, 3, 3]} color="#00f0ff" intensity={5} />
       <pointLight position={[-3, -3, -3]} color="#7000ff" intensity={3} />
-      
+
       {/* Central metallic torus knot */}
       <mesh ref={knotRef}>
         <torusKnotGeometry args={[0.7, 0.22, 100, 16]} />
@@ -220,18 +220,18 @@ function FashionScene() {
     if (silkRef.current) {
       const posAttr = silkRef.current.geometry.attributes.position;
       const count = posAttr.count;
-      
+
       for (let i = 0; i < count; i++) {
         const x = posAttr.getX(i);
         const y = posAttr.getY(i);
-        
+
         // Waving formula simulating silk flag
         const wave1 = Math.sin(x * 1.5 - time * 2.0) * 0.18;
         const wave2 = Math.cos(y * 1.5 + time * 1.5) * 0.12;
         posAttr.setZ(i, wave1 + wave2);
       }
       posAttr.needsUpdate = true;
-      
+
       // Gentle rotation
       silkRef.current.rotation.y = time * 0.1;
     }
@@ -257,7 +257,38 @@ function FashionScene() {
   );
 }
 
-// ----------------------------------------------------------------------
+// 6. Offers 3D Scene: Golden Spinning Gift Box Core
+function OffersScene() {
+  const groupRef = useRef();
+
+  useFrame((state) => {
+    const time = state.clock.getElapsedTime();
+    if (groupRef.current) {
+      groupRef.current.rotation.y = time * 0.35;
+      groupRef.current.rotation.x = Math.sin(time * 0.2) * 0.15;
+    }
+  });
+
+  return (
+    <>
+      <ambientLight intensity={0.4} />
+      <pointLight position={[2, 3, 2]} color="#ff5100" intensity={8} />
+      <pointLight position={[-2, -3, -2]} color="#e6c35c" intensity={4} />
+
+      <group ref={groupRef}>
+        <mesh>
+          <boxGeometry args={[0.9, 0.9, 0.9]} />
+          <meshStandardMaterial metalness={0.9} roughness={0.1} color="#e6c35c" wireframe />
+        </mesh>
+        <mesh rotation={[0, Math.PI / 4, 0]}>
+          <torusGeometry args={[0.45, 0.08, 8, 32]} />
+          <meshStandardMaterial metalness={0.95} roughness={0.05} color="#ff5100" />
+        </mesh>
+      </group>
+    </>
+  );
+}
+
 // CATEGORY CARDS DATA & MAIN COMPONENT
 // ----------------------------------------------------------------------
 
@@ -307,6 +338,15 @@ const categoriesData = [
     glowHex: 'rgba(255, 0, 127, 0.15)',
     scene: <FashionScene />,
   },
+  {
+    id: 'offers',
+    title: 'Offers',
+    emoji: '🏷️',
+    tagline: 'Exclusive deals & custom discounts',
+    accentColor: 'shadow-luxury-gold/20 hover:border-luxury-gold/30',
+    glowHex: 'rgba(230, 195, 92, 0.15)',
+    scene: <OffersScene />,
+  },
 ];
 
 export default function CategoryShowcase() {
@@ -317,8 +357,182 @@ export default function CategoryShowcase() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const navigate = useNavigate();
 
+  const ringRef = useRef(null);
+
+  // Carousel Play-State Control
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Interactive Drag & Momentum State Ref
+  const stateRef = useRef({
+    isDragging: false,
+    startX: 0,
+    currentAngle: 0,
+    startAngle: 0,
+    velocity: 0,
+    lastX: 0,
+    lastTime: 0,
+    autoSpinSpeed: -0.12, // degrees per frame (negative rotates default direction)
+    hasMoved: false, // drag-movement flag to distinguish click vs drag
+  });
+
+  // Responsive Radius Calculation
+  const [radius, setRadius] = useState(240);
+
   useEffect(() => {
-    // Reveal cards on scroll
+    const updateRadius = () => {
+      if (window.innerWidth < 640) {
+        setRadius(160);
+      } else if (window.innerWidth < 1024) {
+        setRadius(200);
+      } else {
+        setRadius(250);
+      }
+    };
+    updateRadius();
+    window.addEventListener('resize', updateRadius);
+    return () => window.removeEventListener('resize', updateRadius);
+  }, []);
+
+  // Frame Loop for Autoplay, Deceleration, and Ring Updating
+  useEffect(() => {
+    let animationFrameId;
+    const state = stateRef.current;
+
+    const update = () => {
+      if (!state.isDragging) {
+        // Momentum coasting/deceleration
+        if (Math.abs(state.velocity) > 0.01) {
+          state.currentAngle += state.velocity * 12; // approx ms per frame scaling
+          state.velocity *= 0.94; // friction
+          // Update auto-spin direction to match the last drag direction
+          if (Math.abs(state.velocity) > 0.04) {
+            state.autoSpinSpeed = Math.sign(state.velocity) * 0.12;
+          }
+        } else {
+          // Autoplay spin when not dragging/coasting
+          if (!isPaused) {
+            state.currentAngle += state.autoSpinSpeed;
+          }
+        }
+
+        if (ringRef.current) {
+          ringRef.current.style.transform = `rotateY(${state.currentAngle}deg)`;
+        }
+      } else {
+        // Ensure style transforms are updated immediately when dragging
+        if (ringRef.current) {
+          ringRef.current.style.transform = `rotateY(${state.currentAngle}deg)`;
+        }
+      }
+
+      // Update card pointer events and opacity based on viewing angle
+      const count = categoriesData.length;
+      const angleStep = 360 / count;
+      cardRefs.current.forEach((card, idx) => {
+        if (!card) return;
+
+        // Calculate Y-rotation angle of this card relative to the center/front
+        const cardAngle = (state.currentAngle + idx * angleStep) % 360;
+        let normalizedAngle = (cardAngle + 360) % 360;
+        if (normalizedAngle > 180) normalizedAngle -= 360;
+
+        const absAngle = Math.abs(normalizedAngle);
+
+        // Disable pointer events and lower opacity for cards rotated away (sides/back)
+        // This stops back/side cards from intercepting clicks meant for the front card.
+        if (absAngle > 60) {
+          card.style.pointerEvents = 'none';
+          card.style.opacity = '0.35';
+        } else {
+          card.style.pointerEvents = 'auto';
+          card.style.opacity = '1';
+        }
+      });
+
+      animationFrameId = requestAnimationFrame(update);
+    };
+
+    animationFrameId = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [isPaused]);
+
+  // Drag Interaction Handlers
+  const handleDragStart = (clientX) => {
+    const state = stateRef.current;
+    state.isDragging = true;
+    state.startX = clientX;
+    state.startAngle = state.currentAngle;
+    state.velocity = 0;
+    state.lastX = clientX;
+    state.lastTime = performance.now();
+    state.hasMoved = false; // Reset on start
+  };
+
+  const handleDragMove = (clientX) => {
+    const state = stateRef.current;
+    if (!state.isDragging) return;
+
+    const dx = clientX - state.startX;
+
+    // Set hasMoved if user drags beyond a threshold (20px is touch & drag friendly)
+    if (Math.abs(dx) > 20) {
+      state.hasMoved = true;
+    }
+
+    // Map drag distance to rotation degrees
+    const sensitivity = 0.35;
+    state.currentAngle = state.startAngle + dx * sensitivity;
+
+    // Track instantaneous velocity
+    const now = performance.now();
+    const dt = now - state.lastTime;
+    if (dt > 0) {
+      state.velocity = (clientX - state.lastX) / dt;
+    }
+    state.lastX = clientX;
+    state.lastTime = now;
+
+    if (ringRef.current) {
+      ringRef.current.style.transform = `rotateY(${state.currentAngle}deg)`;
+    }
+  };
+
+  const handleDragEnd = () => {
+    stateRef.current.isDragging = false;
+  };
+
+  // Mouse wrapper listeners
+  const onMouseDown = (e) => {
+    handleDragStart(e.clientX);
+  };
+  const onMouseMove = (e) => {
+    handleDragMove(e.clientX);
+  };
+  const onMouseUp = () => {
+    handleDragEnd();
+  };
+  const onMouseLeave = () => {
+    handleDragEnd();
+  };
+
+  // Touch wrapper listeners (Mobile support)
+  const onTouchStart = (e) => {
+    if (e.touches[0]) {
+      handleDragStart(e.touches[0].clientX);
+    }
+  };
+  const onTouchMove = (e) => {
+    if (e.touches[0]) {
+      handleDragMove(e.touches[0].clientX);
+    }
+  };
+  const onTouchEnd = () => {
+    handleDragEnd();
+  };
+
+
+  useEffect(() => {
+    // Reveal header on scroll
     gsap.fromTo(
       '.category-heading',
       { opacity: 0, y: 35 },
@@ -333,14 +547,15 @@ export default function CategoryShowcase() {
       }
     );
 
+    // Reveal Carousel on scroll
     gsap.fromTo(
-      cardRefs.current,
-      { opacity: 0, y: 60 },
+      '.carousel-viewport-container',
+      { opacity: 0, scale: 0.9, y: 40 },
       {
         opacity: 1,
+        scale: 1,
         y: 0,
         duration: 1.2,
-        stagger: 0.12,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: containerRef.current,
@@ -394,6 +609,9 @@ export default function CategoryShowcase() {
     });
   };
 
+  const count = categoriesData.length;
+  const angleStep = 360 / count;
+
   return (
     <section
       id="categories"
@@ -401,7 +619,7 @@ export default function CategoryShowcase() {
       className="relative w-full py-24 md:py-32 px-6 md:px-12 bg-transparent z-10 overflow-hidden"
     >
       {/* Category Section Header */}
-      <div className="category-heading max-w-3xl mx-auto text-center mb-16 md:mb-24">
+      <div className="category-heading max-w-3xl mx-auto text-center mb-16 md:mb-20">
         <div className="inline-block mb-3 px-4 py-1 rounded-full bg-luxury-purple/10 border border-luxury-purple/20 text-[10px] tracking-[0.25em] text-luxury-purple uppercase font-semibold">
           PREMIUM SHOWROOM
         </div>
@@ -409,79 +627,129 @@ export default function CategoryShowcase() {
           Explore Our <span className="text-gradient-gold">Showcases</span>
         </h2>
         <p className="text-slate-300 text-sm md:text-base tracking-wide max-w-2xl mx-auto font-light leading-relaxed">
-          Hover over each collection to experience dynamic 3D interactions. Each category represents an elite collection curated for ultimate luxury.
+          Drag left or right to rotate the 3D showcase. Spin it to explore collections or use the button below to pause the auto-spin.
         </p>
       </div>
 
-      {/* Cards Layout Grid */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
-        {categoriesData.map((category, idx) => (
+      {/* 3D Category Carousel Container */}
+      <div className="carousel-viewport-container max-w-7xl mx-auto flex flex-col items-center justify-center overflow-visible py-10">
+        <div
+          className="carousel-viewport cursor-grab active:cursor-grabbing select-none"
+          onMouseDown={onMouseDown}
+          onMouseMove={onMouseMove}
+          onMouseUp={onMouseUp}
+          onMouseLeave={onMouseLeave}
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+        >
           <div
-            key={category.id}
-            ref={(el) => (cardRefs.current[idx] = el)}
-            onMouseMove={(e) => handleMouseMove(e, idx)}
-            onMouseLeave={() => handleMouseLeave(idx)}
-            onClick={() => {
-              if (category.id === 'mobiles') {
-                navigate('/mobiles');
-              } else if (category.id === 'electronics') {
-                navigate('/electronics');
-              } else if (category.id === 'furniture') {
-                navigate('/furniture');
-              } else if (category.id === 'jewellery') {
-                navigate('/jewellery');
-              } else if (category.id === 'fashion') {
-                navigate('/fashion');
-              } else {
-                setSelectedCategory(category.id);
-                setIsModalOpen(true);
-              }
-            }}
-            className={`glass-panel group relative rounded-2xl p-6 flex flex-col justify-between border border-white/5 h-[380px] cursor-pointer shadow-lg overflow-hidden transition-shadow duration-500 hover:shadow-2xl ${category.accentColor}`}
+            ref={ringRef}
+            className="carousel-ring"
             style={{
-              transformStyle: 'preserve-3d',
-              // Light tracking highlight using CSS radial gradient
-              backgroundImage: 'radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glow-color, rgba(255,255,255,0.03)), transparent 80%)',
-              '--glow-color': category.glowHex,
+              transform: `rotateY(${stateRef.current.currentAngle}deg)`,
             }}
           >
-            {/* Top of Card: Category Title & Emoji */}
-            <div className="flex justify-between items-start z-20 pointer-events-none" style={{ transform: 'translateZ(30px)' }}>
-              <div>
-                <span className="text-[10px] font-mono tracking-widest text-slate-400 uppercase block mb-1">CATEGORY</span>
-                <h3 className="font-display font-bold text-xl text-white tracking-wider uppercase group-hover:text-luxury-blue transition-colors duration-300">
-                  {category.title}
-                </h3>
-              </div>
-              <span className="text-2xl filter drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]">{category.emoji}</span>
-            </div>
+            {categoriesData.map((category, idx) => (
+              <div
+                key={category.id}
+                className="carousel-card-container"
+                style={{
+                  transform: `rotateY(${idx * angleStep}deg) translateZ(${radius}px)`,
+                  transformStyle: 'preserve-3d',
+                }}
+              >
+                <div
+                  ref={(el) => (cardRefs.current[idx] = el)}
+                  onMouseMove={(e) => handleMouseMove(e, idx)}
+                  onMouseLeave={() => handleMouseLeave(idx)}
+                  onClick={(e) => {
+                    // Ignore clicks if the user dragged/swiped the carousel
+                    if (stateRef.current.hasMoved) {
+                      e.preventDefault();
+                      return;
+                    }
 
-            {/* Middle of Card: 3D Scene View Port DOM Anchor */}
-            {/* The R3F View component mounts here, rendering its 3D object inside this specific div */}
-            <div
-              ref={(el) => (trackRefs.current[idx] = el)}
-              className="w-full h-44 my-4 relative z-10 overflow-hidden rounded-xl bg-black/10 border border-white/3 group-hover:border-white/8 transition-colors duration-300"
-              style={{ transform: 'translateZ(10px)' }}
-            >
-              {/* Drei View tracks this element, drawing its scene content inside it */}
-              <View track={trackRefs.current[idx]} className="absolute inset-0 w-full h-full">
-                {/* Scene lights, meshes, and frame animations */}
-                {category.scene}
-              </View>
-            </div>
+                    if (category.id === 'mobiles') {
+                      navigate('/mobiles');
+                    } else if (category.id === 'electronics') {
+                      navigate('/electronics');
+                    } else if (category.id === 'furniture') {
+                      navigate('/furniture');
+                    } else if (category.id === 'jewellery') {
+                      navigate('/jewellery');
+                    } else if (category.id === 'fashion') {
+                      navigate('/fashion');
+                    } else if (category.id === 'offers') {
+                      navigate('/offers');
+                    } else {
+                      setSelectedCategory(category.id);
+                      setIsModalOpen(true);
+                    }
+                  }}
+                  className={`glass-panel group relative rounded-2xl p-6 flex flex-col justify-between border border-white/5 h-[340px] w-[220px] cursor-pointer shadow-lg overflow-hidden transition-shadow duration-500 hover:shadow-2xl ${category.accentColor}`}
+                  style={{
+                    transformStyle: 'preserve-3d',
+                    backgroundImage: 'radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glow-color, rgba(255,255,255,0.03)), transparent 80%)',
+                    '--glow-color': category.glowHex,
+                  }}
+                >
+                  {/* Top of Card: Category Title & Emoji */}
+                  <div className="flex justify-between items-start z-20 pointer-events-none" style={{ transform: 'translateZ(30px)' }}>
+                    <div>
+                      <span className="text-[10px] font-mono tracking-widest text-slate-400 uppercase block mb-1">CATEGORY</span>
+                      <h3 className="font-display font-bold text-base text-white tracking-wider uppercase group-hover:text-luxury-blue transition-colors duration-300">
+                        {category.title}
+                      </h3>
+                    </div>
+                    <span className="text-xl filter drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]">{category.emoji}</span>
+                  </div>
 
-            {/* Bottom of Card: Tagline & CTA */}
-            <div className="z-20 pointer-events-none" style={{ transform: 'translateZ(40px)' }}>
-              <p className="text-slate-400 text-xs font-light leading-relaxed mb-4 group-hover:text-slate-200 transition-colors duration-300">
-                {category.tagline}
-              </p>
-              <div className="flex items-center space-x-1.5 text-[9px] font-bold tracking-[0.2em] text-luxury-gold group-hover:text-white uppercase transition-colors duration-300">
-                <span>View Collection</span>
-                <span className="group-hover:translate-x-1 transition-transform duration-300">&rarr;</span>
+                  {/* Middle of Card: 3D Scene View Port DOM Anchor */}
+                  <div
+                    ref={(el) => (trackRefs.current[idx] = el)}
+                    className="w-full h-36 my-2 relative z-10 overflow-hidden rounded-xl bg-black/10 border border-white/3 group-hover:border-white/8 transition-colors duration-300"
+                    style={{ transform: 'translateZ(10px)' }}
+                  >
+                    <View track={trackRefs.current[idx]} className="absolute inset-0 w-full h-full">
+                      {category.scene}
+                    </View>
+                  </div>
+
+                  {/* Bottom of Card: Tagline & CTA */}
+                  <div className="z-20 pointer-events-none" style={{ transform: 'translateZ(40px)' }}>
+                    <p className="text-slate-400 text-[10px] font-light leading-relaxed mb-3 group-hover:text-slate-200 transition-colors duration-300">
+                      {category.tagline}
+                    </p>
+                    <div className="flex items-center space-x-1 text-[8px] font-bold tracking-[0.2em] text-luxury-gold group-hover:text-white uppercase transition-colors duration-300">
+                      <span>View Collection</span>
+                      <span className="group-hover:translate-x-1 transition-transform duration-300">&rarr;</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
+            ))}
           </div>
-        ))}
+        </div>
+
+        {/* Live Controls: Play/Pause Button */}
+        <div className="flex items-center justify-center mt-12 z-20 relative select-none">
+          <button
+            onClick={() => setIsPaused((prev) => !prev)}
+            className="w-14 h-14 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 hover:scale-105 transition-all cursor-pointer shadow-2xl border border-white/15 glass-panel"
+            title={isPaused ? "Play" : "Pause"}
+          >
+            {isPaused ? (
+              <svg className="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            ) : (
+              <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Futuristic Product Details Dialog Modal */}

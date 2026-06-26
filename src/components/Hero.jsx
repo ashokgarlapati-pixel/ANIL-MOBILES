@@ -75,14 +75,77 @@ export default function Hero() {
     }
   };
 
+  const handleMouseMove = (e) => {
+    const hero = containerRef.current;
+    if (!hero) return;
+    
+    const r = hero.getBoundingClientRect();
+    const cx = (e.clientX - r.left - r.width / 2) / r.width;
+    const cy = (e.clientY - r.top - r.height / 2) / r.height;
+
+    // Layered Parallax translations using GSAP for smooth interpolation
+    // Background Glow Blobs (moves opposite and slower)
+    gsap.to('.parallax-bg-glow', {
+      x: cx * -45,
+      y: cy * -45,
+      duration: 0.8,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    });
+
+    // Title (moves with mouse, standard depth)
+    gsap.to(titleRef.current, {
+      x: cx * 25,
+      y: cy * 25,
+      duration: 0.8,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    });
+
+    // Subtitle & Tags (moves with mouse, slightly shallower depth)
+    gsap.to([subtitleRef.current, tagsRef.current], {
+      x: cx * 15,
+      y: cy * 15,
+      duration: 0.8,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    });
+
+    // Interactive Buttons (moves with mouse, feels closest/deepest)
+    gsap.to(buttonsRef.current, {
+      x: cx * 35,
+      y: cy * 35,
+      duration: 0.8,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    });
+  };
+
+  const handleMouseLeave = () => {
+    // Reset all layers smoothly to their starting position
+    gsap.to(['.parallax-bg-glow', titleRef.current, subtitleRef.current, tagsRef.current, buttonsRef.current], {
+      x: 0,
+      y: 0,
+      duration: 1.0,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    });
+  };
+
   return (
     <section
       id="home"
       ref={containerRef}
-      className="relative w-full min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden z-10 select-none pointer-events-none"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative w-full min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden z-10 select-none pointer-events-auto"
     >
       {/* Cinematic subtle spotlight */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] md:w-[70%] h-[70%] bg-[radial-gradient(circle_at_center,rgba(0,240,255,0.06)_0%,rgba(112,0,255,0.04)_40%,transparent_70%)] pointer-events-none" />
+
+      {/* Layered decorative background glow blobs for parallax depth */}
+      <div className="parallax-bg-glow absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-luxury-purple/10 blur-[80px] pointer-events-none" />
+      <div className="parallax-bg-glow absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-luxury-blue/8 blur-[90px] pointer-events-none" />
 
       {/* Hero Content */}
       <div className="relative max-w-5xl flex flex-col items-center pointer-events-auto">

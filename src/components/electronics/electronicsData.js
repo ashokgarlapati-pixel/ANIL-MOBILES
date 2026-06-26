@@ -145,12 +145,20 @@ const defaultElectronics = [
   }
 ];
 
+let parsedElectronics = defaultElectronics;
 if (typeof window !== 'undefined') {
-  if (!localStorage.getItem('teja_electronicsData')) {
-    localStorage.setItem('teja_electronicsData', JSON.stringify(defaultElectronics));
+  try {
+    const stored = localStorage.getItem('teja_electronicsData');
+    if (stored) {
+      parsedElectronics = JSON.parse(stored);
+    } else {
+      localStorage.setItem('teja_electronicsData', JSON.stringify(defaultElectronics));
+    }
+  } catch (e) {
+    console.error("Error parsing electronicsData from localStorage, resetting to defaults:", e);
+    localStorage.removeItem('teja_electronicsData');
+    parsedElectronics = defaultElectronics;
   }
 }
 
-export const electronicsData = typeof window !== 'undefined'
-  ? JSON.parse(localStorage.getItem('teja_electronicsData') || JSON.stringify(defaultElectronics))
-  : defaultElectronics;
+export const electronicsData = parsedElectronics;

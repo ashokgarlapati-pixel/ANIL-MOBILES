@@ -2,7 +2,7 @@ import React, { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-export default function JewelleryBackground() {
+export default function JewelleryBackground({ isLightTheme }) {
   const groupRef = useRef();
   const gemGroupRef = useRef();
   const heroGemRef = useRef();
@@ -105,27 +105,27 @@ export default function JewelleryBackground() {
 
   return (
     <group ref={groupRef}>
-      {/* Light theme cream background & fog parameters */}
-      <color attach="background" args={['#FAF6EE']} />
-      <fog attach="fog" args={['#FAF6EE', 6, 15]} />
+      {/* Dynamic theme background & fog parameters */}
+      <color attach="background" args={[isLightTheme ? '#FAF6EE' : '#030305']} />
+      <fog attach="fog" args={[isLightTheme ? '#FAF6EE' : '#030305', 6, 15]} />
 
       {/* Increased ambient light for soft light-theme visibility */}
       <ambientLight intensity={0.65} />
-      
+
       {/* Soft warm light rays */}
-      <pointLight 
-        ref={lightRef1} 
-        position={[-5, 5, 2]} 
+      <pointLight
+        ref={lightRef1}
+        position={[-5, 5, 2]}
         color="#f59e0b" // Soft Gold
-        intensity={6} 
+        intensity={6}
         distance={15}
         decay={1.5}
       />
-      <pointLight 
-        ref={lightRef2} 
-        position={[5, -3, 3]} 
-        color="#ffffff" 
-        intensity={4} 
+      <pointLight
+        ref={lightRef2}
+        position={[5, -3, 3]}
+        color="#ffffff"
+        intensity={4}
         distance={12}
         decay={1.8}
       />
@@ -133,9 +133,9 @@ export default function JewelleryBackground() {
       {/* Hero giant diamond */}
       <mesh ref={heroGemRef} position={[0, 0, -3.8]}>
         <icosahedronGeometry args={[1.4, 0]} />
-        <meshStandardMaterial 
+        <meshStandardMaterial
           color="#d97706" // Solid warm gold
-          metalness={0.9} 
+          metalness={0.9}
           roughness={0.15}
         />
       </mesh>
@@ -160,12 +160,12 @@ export default function JewelleryBackground() {
             scale={[gem.scale, gem.scale, gem.scale]}
           >
             <octahedronGeometry args={[1, 0]} />
-            <meshStandardMaterial 
-              color="#8b5a2b" 
-              metalness={0.7} 
-              roughness={0.3} 
-              wireframe={true} 
-              transparent 
+            <meshStandardMaterial
+              color="#8b5a2b"
+              metalness={0.7}
+              roughness={0.3}
+              wireframe={true}
+              transparent
               opacity={0.25}
             />
           </mesh>
@@ -180,11 +180,11 @@ export default function JewelleryBackground() {
             args={[positions, 3]}
           />
         </bufferGeometry>
-        <pointsMaterial 
-          size={0.035} 
+        <pointsMaterial
+          size={0.035}
           color="#b45309" // Darker gold particles for visibility on white background
-          transparent 
-          opacity={0.6} 
+          transparent
+          opacity={0.6}
           blending={THREE.NormalBlending}
           depthWrite={false}
         />
@@ -193,8 +193,8 @@ export default function JewelleryBackground() {
       {/* Floor plane */}
       <mesh position={[0, -4, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[20, 20]} />
-        <meshStandardMaterial 
-          color="#FAF6EE" 
+        <meshStandardMaterial
+          color={isLightTheme ? "#FAF6EE" : "#030305"}
           roughness={0.9}
           metalness={0.1}
         />

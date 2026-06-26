@@ -25,6 +25,26 @@ export default function App() {
   const location = useLocation();
   const isAdminPage = location.pathname === '/admin';
 
+  // Read initial theme from localStorage. Default to 'dark' if not set.
+  const [isLightTheme, setIsLightTheme] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    return saved === 'light';
+  });
+
+  // Persist and apply the theme to the document element
+  useEffect(() => {
+    localStorage.setItem('theme', isLightTheme ? 'light' : 'dark');
+    if (isLightTheme) {
+      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
+    }
+  }, [isLightTheme]);
+
+  const toggleTheme = () => setIsLightTheme((prev) => !prev);
+
   // Scroll to top on route change (except when there's a hash, which we handle below)
   useEffect(() => {
     if (!location.hash) {
@@ -45,14 +65,17 @@ export default function App() {
     }
   }, [location]);
 
-  const isLightPage = location.pathname === '/furniture' || location.pathname === '/jewellery';
-
   return (
     <div className={`relative min-h-screen ${
-      isLightPage 
-        ? 'bg-[#FAF6EE] text-amber-950 selection:bg-luxury-gold/30 selection:text-amber-950' 
-        : 'bg-luxury-black text-white selection:bg-luxury-blue/30 selection:text-white'
+      isLightTheme 
+        ? 'text-amber-950 selection:bg-luxury-gold/30 selection:text-amber-950' 
+        : 'text-white selection:bg-luxury-blue/30 selection:text-white'
     } overflow-x-hidden`}>
+      {/* Solid Luxury Background Color Base */}
+      <div className={`fixed inset-0 -z-20 transition-colors duration-500 ${
+        isLightTheme ? 'bg-[#FAF6EE]' : 'bg-[#030305]'
+      }`} />
+
       {/* Fixed global background noise texture overlay for high-end cinematic paper/grain feel */}
       <div className="fixed inset-0 bg-noise pointer-events-none z-30" />
       
@@ -75,9 +98,9 @@ export default function App() {
             : 'opacity-100 scale-100'
         }`}
       >
-        <CanvasContainer>
+        <CanvasContainer isLightTheme={isLightTheme}>
           {/* Transparent Glassmorphism Header */}
-          {!isAdminPage && <Navbar />}
+          {!isAdminPage && <Navbar isLightTheme={isLightTheme} toggleTheme={toggleTheme} />}
           
           {/* Interactive Showroom Offers Modal */}
           {!isAdminPage && <OffersModal isOpen={isOffersOpen} onClose={() => setIsOffersOpen(false)} />}

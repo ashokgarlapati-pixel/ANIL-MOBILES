@@ -2,7 +2,7 @@ import React, { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-export default function FashionBackground() {
+export default function FashionBackground({ isLightTheme }) {
   const groupRef = useRef();
   const ribbonRef1 = useRef();
   const ribbonRef2 = useRef();
@@ -96,11 +96,9 @@ export default function FashionBackground() {
 
   return (
     <group ref={groupRef}>
-      {/* Deep midnight navy to black gradient background */}
-      <color attach="background" args={['#030514']} />
-      
-      {/* Soft studio ambient fog */}
-      <fog attach="fog" args={['#030514', 6, 16]} />
+      {/* Dynamic theme background & fog parameters */}
+      <color attach="background" args={[isLightTheme ? '#FAF6EE' : '#030514']} />
+      <fog attach="fog" args={[isLightTheme ? '#FAF6EE' : '#030514', 6, 16]} />
 
       {/* Global Lighting */}
       <ambientLight intensity={0.2} />

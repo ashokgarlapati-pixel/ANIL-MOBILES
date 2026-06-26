@@ -9,26 +9,11 @@ export default function JewelleryHero() {
   const sparklesRef = useRef([]);
 
   useEffect(() => {
-    // Elegant letter animation using GSAP
     if (headlineRef.current) {
-      const chars = headlineRef.current.innerText.split('');
-      headlineRef.current.innerHTML = '';
-      chars.forEach((c) => {
-        const span = document.createElement('span');
-        span.innerText = c === ' ' ? '\u00A0' : c;
-        span.className = 'inline-block opacity-0';
-        headlineRef.current.appendChild(span);
-      });
-
-      gsap.to(headlineRef.current.children, {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        stagger: 0.04,
-        duration: 1.2,
-        ease: 'power4.out',
-        delay: 0.5,
-      });
+      gsap.fromTo(headlineRef.current,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 1.2, ease: 'power4.out', delay: 0.5 }
+      );
     }
 
     // Sparkle twinkling animation loop

@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { Stars } from '@react-three/drei';
 import * as THREE from 'three';
 
-export default function MobilesBackground() {
+export default function MobilesBackground({ isLightTheme }) {
   const mouseLightRef = useRef(null);
   const pulse1Ref = useRef(null);
   const pulse2Ref = useRef(null);
@@ -186,15 +186,17 @@ export default function MobilesBackground() {
       />
 
       {/* Starfield Backdrop */}
-      <Stars 
-        radius={110} 
-        depth={50} 
-        count={2500} 
-        factor={5.5} 
-        saturation={0.6} 
-        fade 
-        speed={1.2} 
-      />
+      {!isLightTheme && (
+        <Stars 
+          radius={110} 
+          depth={50} 
+          count={2500} 
+          factor={5.5} 
+          saturation={0.6} 
+          fade 
+          speed={1.2} 
+        />
+      )}
 
       {/* Volumetric Neon-Blue Light Beams */}
       <mesh 

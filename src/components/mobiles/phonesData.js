@@ -234,39 +234,47 @@ const defaultPhones = [
     visualColor: "from-slate-700 to-red-500"
   },
   {
-    id: "google-pixel-9-pro-xl",
-    name: "Pixel 9 Pro XL",
-    brand: "Google",
-    price: "₹1,29,999",
-    priceNumber: 129999,
-    tagline: "Advanced AI. Unrivaled Photography.",
-    description: "The crown jewel of Google AI, featuring the Tensor G4 chip, a sleek, flat-edge modern design, and unmatched photo editing capabilities like Magic Editor.",
+    id: "samsung-galaxy-s25-plus",
+    name: "Galaxy S25+",
+    brand: "Samsung",
+    price: "₹99,999",
+    priceNumber: 99999,
+    tagline: "Premium Design, Unmatched Performance.",
+    description: "Armor aluminum casing enclosing a high-clarity 120Hz display, featuring pro-grade AI image capture and all-day battery life.",
     specs: [
-      { label: "Display", val: "6.8\" Super Actua Display (120Hz LTPO)" },
-      { label: "Processor", val: "Google Tensor G4 (4nm)" },
-      { label: "Memory", val: "16GB RAM with Gemini Nano" },
-      { label: "Storage", val: "128GB / 256GB / 512GB / 1TB" },
-      { label: "Battery", val: "5,060mAh with 45W Fast Charging" },
-      { label: "Camera", val: "50MP Main + 48MP Ultra Wide + 48MP 5x Telephoto" }
+      { label: "Display", val: "6.7\" Dynamic AMOLED 2X, QHD+ (120Hz)" },
+      { label: "Processor", val: "Snapdragon 8 Elite / Exynos 2500" },
+      { label: "Memory", val: "12GB LPDDR5X RAM" },
+      { label: "Storage", val: "256GB / 512GB UFS 4.0" },
+      { label: "Battery", val: "4,900mAh with 45W Fast Charging" },
+      { label: "Camera", val: "50MP Main + 12MP Ultra Wide + 10MP Telephoto" }
     ],
     compareSpecs: {
-      ram: 16,
-      storage: 128,
-      battery: 5060,
+      ram: 12,
+      storage: 256,
+      battery: 4900,
       camera: 50,
     },
-    image: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro-xl.jpg",
-    visualType: "pixel",
-    visualColor: "from-zinc-800 to-zinc-500"
+    image: "data:image/jpeg;base64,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",
+    visualType: "standard",
+    visualColor: "from-blue-700 to-blue-400"
   }
 ];
 
+let parsedPhones = defaultPhones;
 if (typeof window !== 'undefined') {
-  if (!localStorage.getItem('teja_phonesData')) {
-    localStorage.setItem('teja_phonesData', JSON.stringify(defaultPhones));
+  try {
+    const stored = localStorage.getItem('teja_phonesData');
+    if (stored) {
+      parsedPhones = JSON.parse(stored);
+    } else {
+      localStorage.setItem('teja_phonesData', JSON.stringify(defaultPhones));
+    }
+  } catch (e) {
+    console.error("Error parsing phonesData from localStorage, resetting to defaults:", e);
+    localStorage.removeItem('teja_phonesData');
+    parsedPhones = defaultPhones;
   }
 }
 
-export const phonesData = typeof window !== 'undefined'
-  ? JSON.parse(localStorage.getItem('teja_phonesData') || JSON.stringify(defaultPhones))
-  : defaultPhones;
+export const phonesData = parsedPhones;

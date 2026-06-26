@@ -198,3 +198,246 @@
 .animate-sweep {
   animation: sweep 2.5s ease-in-out infinite;
 }
+
+/* ==========================================================================
+   GLOBAL THEME OVERRIDES (LIGHT & DARK INTERACTION SELECTORS)
+   ========================================================================== */
+
+/* Core Light Theme Overrides */
+html.light {
+  background-color: #FAF6EE !important;
+  color: #1c1917 !important;
+}
+html.light body {
+  background-color: #FAF6EE !important;
+  color: #1c1917 !important;
+}
+
+/* Scrollbar in Light Theme */
+html.light ::-webkit-scrollbar-track {
+  background: #FAF6EE !important;
+}
+html.light ::-webkit-scrollbar-thumb {
+  border-color: #FAF6EE !important;
+}
+
+/* Light Theme overrides for dark text elements */
+html.light .text-white,
+html.light .text-slate-100 {
+  color: #1c1917 !important;
+}
+html.light .text-slate-200 {
+  color: #292524 !important; /* stone-800 */
+}
+html.light .text-slate-300 {
+  color: #44403c !important; /* stone-700 */
+}
+html.light .text-slate-400 {
+  color: #57534e !important; /* stone-600 */
+}
+html.light .text-slate-500 {
+  color: #78716c !important; /* stone-500 */
+}
+html.light .text-slate-900 {
+  color: #fafaf9 !important; /* stone-50 */
+}
+html.light .text-slate-300\/80 {
+  color: rgba(68, 64, 60, 0.8) !important;
+}
+html.light .text-slate-400\/80 {
+  color: rgba(87, 83, 78, 0.8) !important;
+}
+html.light .text-slate-400\/60 {
+  color: rgba(87, 83, 78, 0.6) !important;
+}
+
+/* Glass Panels in Light Theme */
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border-color: rgba(28, 25, 23, 0.08) !important;
+  box-shadow: 0 8px 32px 0 rgba(139, 90, 43, 0.06) !important;
+}
+html.light .glass-panel:hover {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(28, 25, 23, 0.15) !important;
+}
+
+/* Borders in Light Theme */
+html.light .border-white\/5,
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/20,
+html.light .border-luxury-gold\/40 {
+  border-color: rgba(28, 25, 23, 0.12) !important;
+}
+
+/* Background panels in Light Theme */
+html.light .bg-luxury-black {
+  background-color: #FAF6EE !important;
+}
+html.light .bg-luxury-dark,
+html.light .bg-black\/10,
+html.light .bg-black\/30,
+html.light .bg-black\/40,
+html.light .bg-black\/50,
+html.light .bg-black\/60,
+html.light .bg-black\/80,
+html.light .bg-luxury-black\/95 {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+}
+html.light .bg-\[\#FAF6EE\]\/95 {
+  background-color: rgba(250, 246, 238, 0.95) !important;
+}
+html.light .bg-white\/5,
+html.light .bg-white\/2,
+html.light .bg-white\/3,
+html.light .bg-white\/10 {
+  background-color: rgba(28, 25, 23, 0.04) !important;
+}
+
+/* Buttons and dynamic items in Light Theme */
+html.light .btn-sweep {
+  border-color: rgba(28, 25, 23, 0.15) !important;
+}
+html.light .bg-gradient-to-r.from-luxury-blue {
+  box-shadow: 0 8px 30px rgba(112, 0, 255, 0.15) !important;
+}
+
+/* Hover highlights in Light Theme */
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(28, 25, 23, 0.05) !important;
+}
+html.light .hover\:text-white:hover {
+  color: #000000 !important;
+}
+
+/* 3D and shadow parameters in Light Theme */
+html.light .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(139, 90, 43, 0.08) !important;
+}
+
+
+/* Core Dark Theme Overrides for Light Pages */
+html.dark {
+  background-color: #030305 !important;
+  color: #ffffff !important;
+}
+html.dark body {
+  background-color: #030305 !important;
+  color: #ffffff !important;
+}
+
+/* Furniture/Jewellery text overrides in Dark Mode */
+html.dark .text-amber-950 {
+  color: #f1f5f9 !important; /* slate-100 */
+}
+html.dark .text-amber-950\/80 {
+  color: rgba(241, 245, 249, 0.8) !important;
+}
+html.dark .text-amber-900,
+html.dark .text-amber-900\/80,
+html.dark .text-amber-900\/70,
+html.dark .text-amber-900\/60 {
+  color: #cbd5e1 !important; /* slate-300 */
+}
+html.dark .text-amber-900\/40 {
+  color: #94a3b8 !important; /* slate-400 */
+}
+html.dark .hover\:text-black:hover {
+  color: #ffffff !important;
+}
+html.dark .bg-white {
+  background-color: #070710 !important;
+}
+
+/* Background panel overrides in Dark Mode */
+html.dark .bg-\[\#FAF6EE\] {
+  background-color: #030305 !important;
+}
+html.dark .bg-\[\#FAF6EE\]\/70,
+html.dark .bg-\[\#FAF6EE\]\/95 {
+  background-color: rgba(7, 7, 16, 0.6) !important;
+}
+html.dark .bg-\[\#fbf9f5\] {
+  background-color: #070710 !important;
+}
+html.dark .bg-white\/40 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+html.dark .bg-amber-900\/5 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Border overrides in Dark Mode */
+html.dark .border-amber-900\/10,
+html.dark .border-amber-900\/5,
+html.dark .border-amber-950\/15,
+html.dark .border-amber-950\/20 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Specific component overrides (e.g. Bridal CTA gradient block) */
+html.dark .bg-gradient-to-br.from-\[\#fbf9f5\].via-\[\#faf6ee\].to-\[\#f4ebd0\] {
+  background: linear-gradient(135deg, rgba(7, 7, 16, 0.6) 0%, rgba(3, 3, 5, 0.8) 100%) !important;
+  border-color: rgba(230, 195, 92, 0.2) !important;
+}
+
+/* Light Theme high-contrast overrides for dynamic gradients */
+html.light .from-white.via-rose-200.to-\[\#c084fc\] {
+  background-image: linear-gradient(to right, #9f1239, #701a75, #4c1d95) !important; /* Rich Dark Rose to Royal Purple */
+}
+
+/* Dark Theme high-contrast overrides for Jewellery title */
+html.dark .from-amber-950.via-amber-900.to-\[\#b45309\] {
+  background-image: linear-gradient(to right, #fff0c2, #e6c35c, #b45309) !important; /* Shimmering Luxury Gold */
+}
+
+/* ==========================================================================
+   3D Category Carousel Styles
+   ========================================================================== */
+.carousel-viewport {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  height: 520px;
+  overflow: visible;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.carousel-ring {
+  transform-style: preserve-3d;
+  width: 220px;
+  height: 380px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel-card-container {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  height: 380px;
+  margin-left: -110px;
+  margin-top: -190px;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  transition: transform 0.3s ease;
+}
+
+@keyframes rotateYAnimation {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-360deg);
+  }
+}
+

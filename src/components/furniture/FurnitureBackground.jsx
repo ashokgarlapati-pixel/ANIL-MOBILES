@@ -2,7 +2,7 @@ import React, { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-export default function FurnitureBackground() {
+export default function FurnitureBackground({ isLightTheme }) {
   const dustRef = useRef(null);
   const archesRef = useRef(null);
   const shelvesRef = useRef(null);
@@ -220,7 +220,7 @@ export default function FurnitureBackground() {
       >
         <planeGeometry args={[60, 60]} />
         <meshStandardMaterial
-          color="#FAF6EE"
+          color={isLightTheme ? "#FAF6EE" : "#030305"}
           roughness={0.15}
           metalness={0.08}
           roughnessMap={null}

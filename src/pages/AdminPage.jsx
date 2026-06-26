@@ -83,24 +83,46 @@ export default function AdminPage() {
 
   // Data Loading Helpers
   const loadProducts = () => {
-    const raw = localStorage.getItem(selectedCategory.storageKey);
-    if (raw) {
-      setProductsList(JSON.parse(raw));
+    try {
+      const raw = localStorage.getItem(selectedCategory.storageKey);
+      if (raw) {
+        setProductsList(JSON.parse(raw));
+      } else {
+        setProductsList([]);
+      }
+    } catch (e) {
+      console.error("Error loading products:", e);
+      setProductsList([]);
     }
   };
 
   const loadOffers = () => {
-    const rawOffers = localStorage.getItem('teja_offersData');
-    const rawFlash = localStorage.getItem('teja_limitedDeals');
-    if (rawOffers) setOffersList(JSON.parse(rawOffers));
-    if (rawFlash) setLimitedDealsList(JSON.parse(rawFlash));
+    try {
+      const rawOffers = localStorage.getItem('teja_offersData');
+      if (rawOffers) setOffersList(JSON.parse(rawOffers));
+    } catch (e) {
+      console.error("Error loading offers:", e);
+      setOffersList([]);
+    }
+    try {
+      const rawFlash = localStorage.getItem('teja_limitedDeals');
+      if (rawFlash) setLimitedDealsList(JSON.parse(rawFlash));
+    } catch (e) {
+      console.error("Error loading flash deals:", e);
+      setLimitedDealsList([]);
+    }
   };
 
   const loadQueries = () => {
-    const raw = localStorage.getItem('teja_queries');
-    if (raw) {
-      setQueriesList(JSON.parse(raw));
-    } else {
+    try {
+      const raw = localStorage.getItem('teja_queries');
+      if (raw) {
+        setQueriesList(JSON.parse(raw));
+      } else {
+        setQueriesList([]);
+      }
+    } catch (e) {
+      console.error("Error loading queries:", e);
       setQueriesList([]);
     }
   };
