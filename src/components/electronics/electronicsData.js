@@ -150,7 +150,12 @@ if (typeof window !== 'undefined') {
   try {
     const stored = localStorage.getItem('teja_electronicsData');
     if (stored) {
-      parsedElectronics = JSON.parse(stored);
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        parsedElectronics = parsed;
+      } else {
+        localStorage.setItem('teja_electronicsData', JSON.stringify(defaultElectronics));
+      }
     } else {
       localStorage.setItem('teja_electronicsData', JSON.stringify(defaultElectronics));
     }

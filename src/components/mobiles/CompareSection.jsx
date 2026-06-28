@@ -53,6 +53,23 @@ export default function CompareSection() {
     setSelectedIds(updated);
   };
 
+  const getCompareMetric = (phone, metricName) => {
+    if (phone && phone.compareSpecs && phone.compareSpecs[metricName] !== undefined) {
+      return phone.compareSpecs[metricName];
+    }
+    // Fallback: try parsing from specs array
+    if (phone && phone.specs && Array.isArray(phone.specs)) {
+      const spec = phone.specs.find(s => s.label.toLowerCase().includes(metricName.toLowerCase()));
+      if (spec) {
+        const num = parseInt(spec.val.replace(/[^\d]/g, ''));
+        if (!isNaN(num)) return num;
+      }
+    }
+    // Final fallback defaults
+    const defaults = { ram: 8, storage: 128, battery: 4000, camera: 48 };
+    return defaults[metricName] || 0;
+  };
+
   const getMetricPercentage = (val, max) => {
     return Math.min(100, Math.max(5, (val / max) * 100));
   };
@@ -100,22 +117,22 @@ export default function CompareSection() {
               
               {/* Dropdown Selector */}
               <div className="relative mb-8">
-                <label className="text-[9px] font-mono tracking-widest text-slate-500 uppercase block mb-2">
+                <label className="text-[9px] font-mono tracking-widest text-amber-900/60 dark:text-slate-500 uppercase block mb-2">
                   Device Slot 0{colIdx + 1}
                 </label>
                 <div className="relative select-container">
                   <select
                     value={phone.id}
                     onChange={(e) => handlePhoneChange(colIdx, e.target.value)}
-                    className="w-full bg-white/3 hover:bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs font-sans text-white font-semibold appearance-none cursor-pointer tracking-wider focus:outline-none focus:border-luxury-blue/50 transition-all duration-300"
+                    className="w-full bg-amber-900/5 hover:bg-amber-900/10 dark:bg-white/3 dark:hover:bg-white/5 border border-amber-900/15 dark:border-white/10 rounded-xl px-4 py-3 text-xs font-sans text-amber-950 dark:text-white font-semibold appearance-none cursor-pointer tracking-wider focus:outline-none focus:border-luxury-gold/50 dark:focus:border-luxury-blue/50 transition-all duration-300"
                   >
                     {phonesData.map(p => (
-                      <option key={p.id} value={p.id} className="bg-luxury-black text-white py-2">
+                      <option key={p.id} value={p.id} style={{ color: 'black', backgroundColor: 'white' }} className="text-black bg-white py-2">
                         {p.name}
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-900/50 dark:text-slate-400 pointer-events-none" />
                 </div>
               </div>
 
@@ -146,12 +163,12 @@ export default function CompareSection() {
                 <div>
                   <div className="flex justify-between items-baseline mb-2">
                     <span className="text-[10px] font-sans text-slate-400 font-medium">Memory (RAM)</span>
-                    <span className="text-xs font-mono font-bold text-white">{phone.compareSpecs.ram} GB</span>
+                    <span className="text-xs font-mono font-bold text-white">{getCompareMetric(phone, 'ram')} GB</span>
                   </div>
                   <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                     <div 
                       className="h-full bg-gradient-to-r from-luxury-blue to-blue-400 rounded-full transition-all duration-700 ease-out" 
-                      style={{ width: `${getMetricPercentage(phone.compareSpecs.ram, METRICS_MAX.ram)}%` }}
+                      style={{ width: `${getMetricPercentage(getCompareMetric(phone, 'ram'), METRICS_MAX.ram)}%` }}
                     />
                   </div>
                 </div>
@@ -160,12 +177,12 @@ export default function CompareSection() {
                 <div>
                   <div className="flex justify-between items-baseline mb-2">
                     <span className="text-[10px] font-sans text-slate-400 font-medium">Base Storage</span>
-                    <span className="text-xs font-mono font-bold text-white">{phone.compareSpecs.storage} GB</span>
+                    <span className="text-xs font-mono font-bold text-white">{getCompareMetric(phone, 'storage')} GB</span>
                   </div>
                   <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                     <div 
                       className="h-full bg-gradient-to-r from-luxury-purple to-purple-400 rounded-full transition-all duration-700 ease-out" 
-                      style={{ width: `${getMetricPercentage(phone.compareSpecs.storage, METRICS_MAX.storage)}%` }}
+                      style={{ width: `${getMetricPercentage(getCompareMetric(phone, 'storage'), METRICS_MAX.storage)}%` }}
                     />
                   </div>
                 </div>
@@ -174,12 +191,12 @@ export default function CompareSection() {
                 <div>
                   <div className="flex justify-between items-baseline mb-2">
                     <span className="text-[10px] font-sans text-slate-400 font-medium">Battery Capacity</span>
-                    <span className="text-xs font-mono font-bold text-white">{phone.compareSpecs.battery} mAh</span>
+                    <span className="text-xs font-mono font-bold text-white">{getCompareMetric(phone, 'battery')} mAh</span>
                   </div>
                   <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                     <div 
                       className="h-full bg-gradient-to-r from-teal-500 to-emerald-400 rounded-full transition-all duration-700 ease-out" 
-                      style={{ width: `${getMetricPercentage(phone.compareSpecs.battery, METRICS_MAX.battery)}%` }}
+                      style={{ width: `${getMetricPercentage(getCompareMetric(phone, 'battery'), METRICS_MAX.battery)}%` }}
                     />
                   </div>
                 </div>
@@ -188,12 +205,12 @@ export default function CompareSection() {
                 <div>
                   <div className="flex justify-between items-baseline mb-2">
                     <span className="text-[10px] font-sans text-slate-400 font-medium">Camera Sensor</span>
-                    <span className="text-xs font-mono font-bold text-white">{phone.compareSpecs.camera} MP</span>
+                    <span className="text-xs font-mono font-bold text-white">{getCompareMetric(phone, 'camera')} MP</span>
                   </div>
                   <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                     <div 
                       className="h-full bg-gradient-to-r from-luxury-gold to-yellow-400 rounded-full transition-all duration-700 ease-out" 
-                      style={{ width: `${getMetricPercentage(phone.compareSpecs.camera, METRICS_MAX.camera)}%` }}
+                      style={{ width: `${getMetricPercentage(getCompareMetric(phone, 'camera'), METRICS_MAX.camera)}%` }}
                     />
                   </div>
                 </div>

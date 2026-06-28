@@ -147,7 +147,7 @@ const defaultFashion = [
       { label: "Trouser Fit", val: "Flat front regular fit" },
       { label: "Care", val: "Easy-iron wash cycle" }
     ],
-    image: "https://images.unsplash.com/photo-1620012253295-c05518e993bd?auto=format&fit=crop&w=600&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgI8Uy_UjBA4LMLYc6_1ed1gbEoGouNfMQ9A&s",
     visualType: "suit",
     visualColor: "from-slate-700 to-slate-900"
   }
@@ -158,7 +158,12 @@ if (typeof window !== 'undefined') {
   try {
     const stored = localStorage.getItem('teja_fashionData');
     if (stored) {
-      parsedFashion = JSON.parse(stored);
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        parsedFashion = parsed;
+      } else {
+        localStorage.setItem('teja_fashionData', JSON.stringify(defaultFashion));
+      }
     } else {
       localStorage.setItem('teja_fashionData', JSON.stringify(defaultFashion));
     }

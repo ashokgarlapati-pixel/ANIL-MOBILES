@@ -98,13 +98,16 @@ export default function App() {
             : 'opacity-100 scale-100'
         }`}
       >
+        {/* Transparent Glassmorphism Header */}
+        {!isAdminPage && <Navbar isLightTheme={isLightTheme} toggleTheme={toggleTheme} />}
+        
+        {/* Interactive Showroom Offers Modal */}
+        {!isAdminPage && <OffersModal isOpen={isOffersOpen} onClose={() => setIsOffersOpen(false)} />}
+        
+        {/* Global Sticky Floating WhatsApp Button */}
+        {!isAdminPage && <WhatsAppFloatingButton />}
+
         <CanvasContainer isLightTheme={isLightTheme}>
-          {/* Transparent Glassmorphism Header */}
-          {!isAdminPage && <Navbar isLightTheme={isLightTheme} toggleTheme={toggleTheme} />}
-          
-          {/* Interactive Showroom Offers Modal */}
-          {!isAdminPage && <OffersModal isOpen={isOffersOpen} onClose={() => setIsOffersOpen(false)} />}
-          
           {/* Scrollable Layout Sections */}
           <main className="w-full">
             <Routes>
@@ -136,9 +139,6 @@ export default function App() {
               <Route path="/admin" element={<AdminPage />} />
             </Routes>
           </main>
-          
-          {/* Global Sticky Floating WhatsApp Button */}
-          {!isAdminPage && <WhatsAppFloatingButton />}
         </CanvasContainer>
       </div>
     </div>

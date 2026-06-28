@@ -89,7 +89,7 @@ export default function Navbar({ isLightTheme, toggleTheme }) {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, ease: [0.25, 1, 0.5, 1], delay: 1.5 }}
-        className={`fixed top-0 left-0 w-full z-50 glass-panel backdrop-blur-md px-6 md:px-12 py-4 flex items-center justify-between transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-[1000] glass-panel backdrop-blur-md px-6 md:px-12 py-4 flex items-center justify-between transition-all duration-300 ${
           isLightTheme 
             ? 'bg-white/40 border-b border-amber-900/10 text-amber-950 shadow-sm' 
             : 'bg-black/10 border-b border-white/5 text-white'
@@ -187,7 +187,7 @@ export default function Navbar({ isLightTheme, toggleTheme }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4, ease: 'easeInOut' }}
-            className={`fixed inset-0 z-40 lg:hidden flex flex-col justify-center items-center backdrop-blur-2xl px-6 ${
+            className={`fixed inset-0 z-[1001] lg:hidden flex flex-col justify-center items-center backdrop-blur-2xl px-6 ${
               isLightTheme ? 'bg-[#FAF6EE]/95 text-amber-950' : 'bg-luxury-black/95 text-white'
             }`}
           >

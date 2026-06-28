@@ -78,7 +78,7 @@ export default function Hero() {
   const handleMouseMove = (e) => {
     const hero = containerRef.current;
     if (!hero) return;
-    
+
     const r = hero.getBoundingClientRect();
     const cx = (e.clientX - r.left - r.width / 2) / r.width;
     const cy = (e.clientY - r.top - r.height / 2) / r.height;
@@ -149,7 +149,7 @@ export default function Hero() {
 
       {/* Hero Content */}
       <div className="relative max-w-5xl flex flex-col items-center pointer-events-auto">
-        
+
         {/* Floating Top Accent */}
         <div className="mb-6 px-4 py-1.5 rounded-full glass-panel border border-white/5 flex items-center space-x-2 text-[10px] tracking-[0.3em] text-slate-400 uppercase">
           <span className="w-1.5 h-1.5 rounded-full bg-luxury-blue animate-pulse" />
@@ -193,7 +193,7 @@ export default function Hero() {
             <Compass className="w-4 h-4" />
             <span>Explore Categories</span>
           </a>
-          
+
           <a
             href="#contact"
             onClick={(e) => scrollToSection(e, '#contact')}

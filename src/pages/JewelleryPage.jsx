@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import JewelleryHero from '../components/jewellery/JewelleryHero';
 import JewelleryCategories from '../components/jewellery/JewelleryCategories';
+import CreativeCategories from '../components/jewellery/CreativeCategories';
 import JewelleryGrid from '../components/jewellery/JewelleryGrid';
 import TrustBadges from '../components/jewellery/TrustBadges';
 import BridalCTA from '../components/jewellery/BridalCTA';
@@ -43,6 +44,11 @@ export default function JewelleryPage() {
       <JewelleryCategories 
         selectedCategory={selectedCategory} 
         onSelectCategory={handleSelectCategory} 
+      />
+      
+      <CreativeCategories
+        selectedCategory={selectedCategory}
+        onSelectCategory={handleSelectCategory}
       />
       
       <JewelleryGrid 

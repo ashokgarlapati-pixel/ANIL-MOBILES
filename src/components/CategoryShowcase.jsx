@@ -352,7 +352,6 @@ const categoriesData = [
 export default function CategoryShowcase() {
   const containerRef = useRef(null);
   const cardRefs = useRef([]);
-  const trackRefs = useRef([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const navigate = useNavigate();
@@ -619,16 +618,13 @@ export default function CategoryShowcase() {
       className="relative w-full py-24 md:py-32 px-6 md:px-12 bg-transparent z-10 overflow-hidden"
     >
       {/* Category Section Header */}
-      <div className="category-heading max-w-3xl mx-auto text-center mb-16 md:mb-20">
+      <div className="category-heading max-w-3xl mx-auto text-center mb-6 md:mb-8">
         <div className="inline-block mb-3 px-4 py-1 rounded-full bg-luxury-purple/10 border border-luxury-purple/20 text-[10px] tracking-[0.25em] text-luxury-purple uppercase font-semibold">
           PREMIUM SHOWROOM
         </div>
-        <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-6 tracking-wide uppercase">
+        <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-0 tracking-wide uppercase">
           Explore Our <span className="text-gradient-gold">Showcases</span>
         </h2>
-        <p className="text-slate-300 text-sm md:text-base tracking-wide max-w-2xl mx-auto font-light leading-relaxed">
-          Drag left or right to rotate the 3D showcase. Spin it to explore collections or use the button below to pause the auto-spin.
-        </p>
       </div>
 
       {/* 3D Category Carousel Container */}
@@ -687,7 +683,7 @@ export default function CategoryShowcase() {
                       setIsModalOpen(true);
                     }
                   }}
-                  className={`glass-panel group relative rounded-2xl p-6 flex flex-col justify-between border border-white/5 h-[340px] w-[220px] cursor-pointer shadow-lg overflow-hidden transition-shadow duration-500 hover:shadow-2xl ${category.accentColor}`}
+                  className={`glass-panel group relative rounded-2xl p-6 flex flex-col justify-between border border-white/5 h-[190px] w-[220px] cursor-pointer shadow-lg overflow-hidden transition-shadow duration-500 hover:shadow-2xl ${category.accentColor}`}
                   style={{
                     transformStyle: 'preserve-3d',
                     backgroundImage: 'radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glow-color, rgba(255,255,255,0.03)), transparent 80%)',
@@ -703,17 +699,6 @@ export default function CategoryShowcase() {
                       </h3>
                     </div>
                     <span className="text-xl filter drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]">{category.emoji}</span>
-                  </div>
-
-                  {/* Middle of Card: 3D Scene View Port DOM Anchor */}
-                  <div
-                    ref={(el) => (trackRefs.current[idx] = el)}
-                    className="w-full h-36 my-2 relative z-10 overflow-hidden rounded-xl bg-black/10 border border-white/3 group-hover:border-white/8 transition-colors duration-300"
-                    style={{ transform: 'translateZ(10px)' }}
-                  >
-                    <View track={trackRefs.current[idx]} className="absolute inset-0 w-full h-full">
-                      {category.scene}
-                    </View>
                   </div>
 
                   {/* Bottom of Card: Tagline & CTA */}

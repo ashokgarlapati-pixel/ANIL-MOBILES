@@ -245,7 +245,12 @@ if (typeof window !== 'undefined') {
   try {
     const stored = localStorage.getItem('teja_furnitureData');
     if (stored) {
-      parsedFurniture = JSON.parse(stored);
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        parsedFurniture = parsed;
+      } else {
+        localStorage.setItem('teja_furnitureData', JSON.stringify(defaultFurniture));
+      }
     } else {
       localStorage.setItem('teja_furnitureData', JSON.stringify(defaultFurniture));
     }

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MessageCircle, Phone, Sparkles } from 'lucide-react';
 import { phonesData } from './mobiles/phonesData';
@@ -462,10 +463,12 @@ Thank you!`;
     window.open('tel:+919618229777', '_self'); // Call number provided: 9618229777
   };
 
-  return (
+  if (typeof window === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-6 overflow-hidden">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-6 overflow-y-auto">
           {/* Transparent blur backdrop overlay */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -482,7 +485,7 @@ Thank you!`;
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.93, y: 35 }}
             transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] }}
-            className="glass-panel w-full max-w-5xl rounded-3xl overflow-hidden border border-white/10 flex flex-col lg:flex-row relative h-[90vh] lg:h-[650px] shadow-2xl z-10"
+            className="glass-panel w-full max-w-5xl rounded-3xl overflow-hidden border border-white/10 flex flex-col lg:flex-row relative my-auto h-auto max-h-[90vh] lg:max-h-[580px] lg:h-[580px] shadow-2xl z-10"
           >
             {/* Close Button */}
             <button
@@ -616,6 +619,7 @@ Thank you!`;
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

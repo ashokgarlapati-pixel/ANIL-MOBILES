@@ -8,8 +8,14 @@ export default function MobilesHero() {
   const subtitleRef = useRef(null);
   const ctaRef = useRef(null);
   const mockupRef = useRef(null);
+  const videoRef = useRef(null);
 
   useEffect(() => {
+    // Set video playback rate to slow-motion (50% speed) for elegant rotation
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.55;
+    }
+
     // GSAP entrance animation
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power4.out', duration: 1.2 } });
@@ -29,15 +35,14 @@ export default function MobilesHero() {
         '-=0.8'
       )
       .fromTo(mockupRef.current, 
-        { y: 50, rotateX: 20, rotateY: -30, opacity: 0 }, 
-        { y: 0, rotateX: 10, rotateY: -15, opacity: 1, duration: 1.6 }, 
+        { scale: 0.9, opacity: 0 }, 
+        { scale: 1, opacity: 1, duration: 1.5 }, 
         '-=1.2'
       );
 
       // Idle float animation for the phone mockup
       gsap.to(mockupRef.current, {
-        y: '-=15',
-        rotateY: '+=5',
+        y: '-=12',
         duration: 3,
         repeat: -1,
         yoyo: true,
@@ -60,6 +65,21 @@ export default function MobilesHero() {
       ref={containerRef} 
       className="relative min-h-[90vh] flex items-center justify-center px-6 md:px-12 pt-28 pb-12 overflow-hidden"
     >
+      {/* SVG Chroma Key Filter to remove black background from the video */}
+      <svg className="w-0 h-0 absolute pointer-events-none" aria-hidden="true">
+        <defs>
+          <filter id="remove-black-bg">
+            <feColorMatrix
+              type="matrix"
+              values="1 0 0 0 0
+                      0 1 0 0 0
+                      0 0 1 0 0
+                      15 15 15 0 -0.85"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       {/* Background radial glows */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 w-96 h-96 bg-luxury-blue/15 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 w-96 h-96 bg-luxury-purple/10 rounded-full blur-[120px] pointer-events-none" />
@@ -112,62 +132,38 @@ export default function MobilesHero() {
           </div>
         </div>
 
-        {/* Right Column: Holographic Phone Mockup */}
-        <div className="lg:col-span-5 flex justify-center items-center">
+        {/* Right Column: Premium Transparent Rotating Phone Showcase */}
+        <div className="lg:col-span-5 flex justify-center items-center relative min-h-[500px]">
+          {/* Soft studio vignette backdrop to keep the transparent phone's screen & lenses black in Light Mode */}
+          <div className="absolute w-44 h-80 rounded-full bg-black/95 dark:bg-black/30 blur-2xl pointer-events-none z-0" />
+
+          {/* Bezel-free, transparent wrapper for the phone video */}
           <div 
             ref={mockupRef}
-            className="relative w-72 h-[500px] rounded-[40px] bg-black/40 border-2 border-white/10 shadow-[0_0_60px_rgba(0,240,255,0.15)] flex flex-col items-center justify-between p-4 overflow-hidden backdrop-blur-md group"
-            style={{ 
-              perspective: '1000px',
-              transformStyle: 'preserve-3d'
-            }}
+            className="relative w-80 h-[500px] flex flex-col justify-center items-center overflow-visible z-10"
           >
-            {/* Gloss shine overlay */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none" />
+            {/* Photorealistic Rotating Phone Video with removed black background */}
+            <video
+              ref={videoRef}
+              className="w-full h-full object-contain z-10 pointer-events-none select-none"
+              style={{ filter: 'url(#remove-black-bg)' }}
+              src="https://github.com/ashokgarlapati-pixel/iphone/raw/main/ipho.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+            />
 
-            {/* Glowing bezel borders */}
-            <div className="absolute inset-[3px] rounded-[36px] border border-white/5 pointer-events-none" />
-
-            {/* Dynamic Screen contents (SVG Hologram) */}
-            <div className="w-full h-full flex flex-col justify-between items-center relative py-6">
-              
-              {/* Dynamic Island / Notch */}
-              <div className="w-28 h-6 rounded-full bg-black/80 border border-white/5 flex items-center justify-around px-2 shadow-inner">
-                <div className="w-2.5 h-2.5 rounded-full bg-blue-900/50 flex items-center justify-center">
-                  <div className="w-1 h-1 rounded-full bg-blue-400" />
-                </div>
-                <div className="w-8 h-1 rounded-full bg-zinc-800" />
-              </div>
-
-              {/* Holographic Logo Center */}
-              <div className="flex flex-col items-center justify-center py-10 relative">
-                {/* Glowing ring under logo */}
-                <div className="absolute w-32 h-32 rounded-full border border-luxury-blue/30 animate-ping opacity-25" />
-                <div className="absolute w-24 h-24 rounded-full border border-luxury-purple/40 animate-pulse opacity-40" />
-
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-luxury-blue to-luxury-purple flex items-center justify-center font-display font-extrabold text-2xl text-white shadow-[0_0_30px_rgba(0,240,255,0.5)]">
-                  T
-                </div>
-                <span className="text-white font-display text-sm tracking-[0.2em] mt-4 font-bold">TEJA SHOWROOM</span>
-                <span className="text-luxury-gold font-mono text-[9px] tracking-widest mt-1">SECURE NETWORK</span>
-              </div>
-
-              {/* Micro specs printout */}
-              <div className="w-full px-6 flex flex-col space-y-2 font-mono text-[9px] text-slate-400">
-                <div className="flex justify-between border-b border-white/5 pb-1">
-                  <span>SYSTEM FEED</span>
-                  <span className="text-luxury-blue font-bold">ONLINE</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>ENCRYPT</span>
-                  <span>TLS_AES_256</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>DISP RATE</span>
-                  <span className="text-luxury-purple">120HZ PRO</span>
-                </div>
-              </div>
-
+            {/* Screen Overlay Content: Clean, professional, and neat typography */}
+            <div className="absolute bottom-2 inset-x-0 text-center z-20 pointer-events-none select-none flex flex-col items-center">
+              <span className="text-[10px] font-sans tracking-[0.3em] text-slate-500 dark:text-slate-400 uppercase block mb-1">
+                TEJA DIGITALS
+              </span>
+              <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white tracking-[0.2em] uppercase">
+                TEJA MOBILES
+              </h2>
+              <div className="w-12 h-[2px] bg-gradient-to-r from-luxury-blue to-luxury-purple mt-2" />
             </div>
           </div>
         </div>

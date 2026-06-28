@@ -158,7 +158,12 @@ if (typeof window !== 'undefined') {
   try {
     const stored = localStorage.getItem('teja_jewelleryData');
     if (stored) {
-      parsedJewellery = JSON.parse(stored);
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        parsedJewellery = parsed;
+      } else {
+        localStorage.setItem('teja_jewelleryData', JSON.stringify(defaultJewellery));
+      }
     } else {
       localStorage.setItem('teja_jewelleryData', JSON.stringify(defaultJewellery));
     }

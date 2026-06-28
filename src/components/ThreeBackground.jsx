@@ -2,150 +2,143 @@ import React, { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-// Custom GLSL Shaders for the luxury golden particle showroom background
-const GoldParticleShader = {
-  uniforms: {
-    uTime: { value: 0 },
-    uScrollY: { value: 0 },
-    uMouse: { value: new THREE.Vector2(0, 0) },
-  },
-  vertexShader: `
-    uniform float uTime;
-    uniform float uScrollY;
-    uniform vec2 uMouse;
-    attribute float aSize;
-    attribute float aSpeed;
-    attribute vec3 aColor;
-    varying vec3 vColor;
-    varying float vAlpha;
-
-    void main() {
-      vec3 pos = position;
-      
-      // 1. Slow, elegant floating motion in 3D space
-      pos.y += sin(uTime * 0.12 * aSpeed + pos.x) * 0.45;
-      pos.x += cos(uTime * 0.08 * aSpeed + pos.y) * 0.35;
-      pos.z += sin(uTime * 0.06 * aSpeed) * 0.35;
-      
-      // 2. Parallax mouse attraction: particles near cursor shift softly towards it
-      // Map mouse coordinates (-1 to 1) to approximate 3D grid space (~10x6 range)
-      vec2 targetMouse = uMouse * vec2(10.0, 6.0);
-      float distToMouse = distance(pos.xy, targetMouse);
-      
-      if (distToMouse < 6.5) {
-        float force = (6.5 - distToMouse) / 6.5;
-        // Float softly in direction of cursor
-        pos.xy += normalize(targetMouse - pos.xy) * force * 0.4 * aSpeed;
-      }
-      
-      // 3. Scroll parallax offset integration
-      pos.y += uScrollY * 0.0035;
-      
-      vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-      gl_Position = projectionMatrix * mvPosition;
-      
-      // 4. Perspective size attenuation (larger when closer, smaller far away)
-      gl_PointSize = aSize * (350.0 / -mvPosition.z);
-      
-      vColor = aColor;
-      
-      // 5. Depth fade alpha (fades out if they get too close to the camera lens or drift too deep)
-      vAlpha = smoothstep(-15.0, -9.0, pos.z) * (1.0 - smoothstep(-4.5, -2.0, pos.z));
-    }
-  `,
-  fragmentShader: `
-    varying vec3 vColor;
-    varying float vAlpha;
-
-    void main() {
-      // Create soft, round glowing halos for particles
-      vec2 coord = gl_PointCoord - vec2(0.5);
-      float dist = length(coord);
-      if (dist > 0.5) discard;
-      
-      // Ambient radial glow gradient
-      float glow = smoothstep(0.5, 0.05, dist);
-      // High-intensity central hot-spot
-      float core = smoothstep(0.15, 0.0, dist) * 1.6;
-      
-      float finalOpacity = (glow + core) * vAlpha * 0.75;
-      
-      gl_FragColor = vec4(vColor, finalOpacity);
-    }
-  `
-};
-
-
+// We will animate the positions in Javascript inside useFrame.
+// This is extremely robust and avoids custom shader compatibility issues.
 export default function ThreeBackground({ isLightTheme }) {
   const ringRef = useRef(null);
   const ringRef2 = useRef(null);
   const mouseLightRef = useRef(null);
   const pointsRef = useRef(null);
 
-  // 1. Create memoized shader uniforms to prevent recreation on re-render
-  const particleUniforms = useMemo(() => ({
-    uTime: { value: 0 },
-    uScrollY: { value: 0 },
-    uMouse: { value: new THREE.Vector2(0, 0) },
-  }), []);
 
-  // 2. Generate random gold particle attributes in 3D space
-  const particleCount = 280;
-  const [positions, colors, sizes, speeds] = useMemo(() => {
+  // Refs for tracking mouse velocity
+  const lastMouse = useRef(new THREE.Vector2(0, 0));
+  const mouseVelocity = useRef(0);
+
+  // Dynamic Canvas Texture for perfect, soft-glowing circular particles
+  const particleTexture = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+
+    // Draw circular radial gradient (pure white to transparent, allowing perfect tinting via vertexColors)
+    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, 'rgba(255, 255, 255, 1.0)');     // Bright white core
+    gradient.addColorStop(0.3, 'rgba(255, 255, 255, 0.85)');    // Soft white inner halo
+    gradient.addColorStop(0.6, 'rgba(255, 255, 255, 0.40)');    // Fade outer bloom
+    gradient.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');          // Smooth edge falloff
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 64, 64);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    return texture;
+  }, []);
+
+  // 1. Generate random particle base positions and theme-dependent attributes
+  const particleCount = 900;
+  const [basePositions, positions, colors, sizes, speeds] = useMemo(() => {
+    const basePos = new Float32Array(particleCount * 3);
     const pos = new Float32Array(particleCount * 3);
     const cols = new Float32Array(particleCount * 3);
     const szs = new Float32Array(particleCount);
     const spds = new Float32Array(particleCount);
 
-    // Luxury amber/gold color palettes
+    // Premium light gold / champagne color palette (for dark mode)
     const goldPalette = [
-      new THREE.Color('#D4AF37'), // Classic Gold
-      new THREE.Color('#F6D365'), // Soft Gold / Champagne
-      new THREE.Color('#B8860B'), // Dark Goldenrod / Amber
+      new THREE.Color('#FFF8DC'), // Cornsilk / Warm White Gold
+      new THREE.Color('#FFF3CC'), // Soft Champagne Gold
+      new THREE.Color('#FFE8A3'), // Light Bright Gold
+      new THREE.Color('#F6D365'), // Golden Shimmer
     ];
 
-    for (let i = 0; i < particleCount; i++) {
-      // Evenly distributed in 3D box range: X[-10, 10], Y[-6, 6], Z[-14, -2]
-      pos[i * 3] = (Math.random() - 0.5) * 20;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 12;
-      pos[i * 3 + 2] = -Math.random() * 12 - 2;
+    // Dusty mauve palette (for light mode)
+    const mauvePalette = [
+      new THREE.Color('#B08898'), // Dusty Mauve
+    ];
 
-      // Assign a random luxury gold color
-      const col = goldPalette[Math.floor(Math.random() * goldPalette.length)];
+    const currentPalette = isLightTheme ? mauvePalette : goldPalette;
+
+    for (let i = 0; i < particleCount; i++) {
+      // Evenly distributed in a wider 3D box range for light speed warp effect
+      const x = (Math.random() - 0.5) * 22;
+      const y = (Math.random() - 0.5) * 14;
+      const z = -Math.random() * 26 - 2; // Range Z: [-28, -2]
+
+      basePos[i * 3] = x;
+      basePos[i * 3 + 1] = y;
+      basePos[i * 3 + 2] = z;
+
+      pos[i * 3] = x;
+      pos[i * 3 + 1] = y;
+      pos[i * 3 + 2] = z;
+
+      // Assign a random color from the current palette
+      const col = currentPalette[Math.floor(Math.random() * currentPalette.length)];
       cols[i * 3] = col.r;
       cols[i * 3 + 1] = col.g;
       cols[i * 3 + 2] = col.b;
 
-      // Mix of sizes: 65% small, 25% medium, 10% large
-      const rand = Math.random();
-      if (rand < 0.65) {
-        szs[i] = 0.15 + Math.random() * 0.1; // Small
-      } else if (rand < 0.9) {
-        szs[i] = 0.28 + Math.random() * 0.12; // Medium
-      } else {
-        szs[i] = 0.45 + Math.random() * 0.15; // Large
-      }
-
-      // Floating drift speed
-      spds[i] = 0.4 + Math.random() * 0.6;
+      // Size of each particle (slightly randomized but fine and small)
+      szs[i] = 0.04 + Math.random() * 0.08;
+      // Slow, steady speed factor for each particle to keep movement calm and consistent
+      spds[i] = 0.3 + Math.random() * 0.7;
     }
 
-    return [pos, cols, szs, spds];
-  }, []);
+    return [basePos, pos, cols, szs, spds];
+  }, [isLightTheme]);
 
   useFrame((state) => {
+
+
     const { clock, pointer, camera } = state;
     const time = clock.getElapsedTime();
-
-    // 1. Update gold particle shader uniforms
-    particleUniforms.uTime.value = time;
-    
     const scrollY = window.scrollY || 0;
-    particleUniforms.uScrollY.value = scrollY;
-    
-    // Lerp mouse coordinates in uniforms for silky-smooth particle attraction response
-    particleUniforms.uMouse.value.x = THREE.MathUtils.lerp(particleUniforms.uMouse.value.x, pointer.x, 0.05);
-    particleUniforms.uMouse.value.y = THREE.MathUtils.lerp(particleUniforms.uMouse.value.y, pointer.y, 0.05);
+
+    // Calculate mouse velocity/speed
+    const deltaMouse = pointer.distanceTo(lastMouse.current);
+    // Lerp to smooth it out (decay velocity)
+    mouseVelocity.current = THREE.MathUtils.lerp(mouseVelocity.current, deltaMouse * 15.0, 0.08);
+    lastMouse.current.copy(pointer);
+
+    // Update particle positions in JS
+    if (pointsRef.current) {
+      const posAttr = pointsRef.current.geometry.getAttribute('position');
+      const array = posAttr.array;
+
+      for (let i = 0; i < particleCount; i++) {
+        const i3 = i * 3;
+        const baseX = basePositions[i3];
+        const baseY = basePositions[i3 + 1];
+        const baseZ = basePositions[i3 + 2];
+        const speed = speeds[i];
+
+        // 1. Move at warp speed (light speed) along Z towards the camera.
+        // Camera is at Z = 8. We wrap particles when they reach Z = 6 to avoid clipping.
+        // The Z range is from -30.0 to 6.0.
+        const zMin = -30.0;
+        const zMax = 6.0;
+        const zRange = zMax - zMin;
+
+        let x = baseX;
+        // Move along the Z axis at a slightly increased, elegant speed
+        let z = baseZ + speed * time * 2.0;
+        // Wrap around using positive modulo logic
+        z = zMin + (((z - zMin) % zRange) + zRange) % zRange;
+
+        // 2. Base Y position (no scroll or mouse interaction to keep speed constant)
+        let y = baseY;
+
+        array[i3] = x;
+        array[i3 + 1] = y;
+        array[i3 + 2] = z;
+      }
+      posAttr.needsUpdate = true;
+      if (pointsRef.current) {
+        pointsRef.current.geometry.computeBoundingSphere();
+      }
+    }
 
     // 2. Rotate background holographic gold wire rings
     if (ringRef.current) {
@@ -157,24 +150,22 @@ export default function ThreeBackground({ isLightTheme }) {
       ringRef2.current.rotation.y = Math.cos(time * 0.08) * 0.15;
     }
 
-    // 3. Mouse-responsive warm spotlight follow mapping
+    // 3. Static warm spotlight (no mouse tracking to keep particles static)
     if (mouseLightRef.current) {
-      const targetX = pointer.x * 6.5;
-      const targetY = pointer.y * 4.5;
-      mouseLightRef.current.position.x = THREE.MathUtils.lerp(mouseLightRef.current.position.x, targetX, 0.06);
-      mouseLightRef.current.position.y = THREE.MathUtils.lerp(mouseLightRef.current.position.y, targetY, 0.06);
+      mouseLightRef.current.position.x = 0;
+      mouseLightRef.current.position.y = 0;
     }
 
-    // 4. Cinematic camera viewport drift and scroll parallax (tilts & rotates on cursor)
-    const targetCamX = pointer.x * 1.5;
-    const targetCamY = 2 + pointer.y * 1.0 - (scrollY * 0.005);
-    const targetCamZ = 8 + (scrollY * 0.0015);
+    // 4. Cinematic camera viewport (no scroll parallax or cursor drift so background remains completely static)
+    const targetCamX = 0;
+    const targetCamY = 2;
+    const targetCamZ = 8;
 
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetCamX, 0.035);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetCamY, 0.035);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetCamZ, 0.035);
 
-    camera.lookAt(0, -scrollY * 0.0025, 0);
+    camera.lookAt(0, 0, 0);
   });
 
   return (
@@ -197,68 +188,30 @@ export default function ThreeBackground({ isLightTheme }) {
       />
 
       {/* Luxury Golden Interactive Particles */}
-      {!isLightTheme && (
-        <points ref={pointsRef}>
-          <bufferGeometry>
-            <bufferAttribute
-              attach="attributes-position"
-              args={[positions, 3]}
-            />
-            <bufferAttribute
-              attach="attributes-aColor"
-              args={[colors, 3]}
-            />
-            <bufferAttribute
-              attach="attributes-aSize"
-              args={[sizes, 1]}
-            />
-            <bufferAttribute
-              attach="attributes-aSpeed"
-              args={[speeds, 1]}
-            />
-          </bufferGeometry>
-          <shaderMaterial
-            vertexShader={GoldParticleShader.vertexShader}
-            fragmentShader={GoldParticleShader.fragmentShader}
-            uniforms={particleUniforms}
-            transparent={true}
-            depthWrite={false}
-            blending={THREE.AdditiveBlending}
+      <points ref={pointsRef}>
+        <bufferGeometry>
+          <bufferAttribute
+            attach="attributes-position"
+            args={[positions, 3]}
           />
-        </points>
-      )}
+          <bufferAttribute
+            attach="attributes-color"
+            args={[colors, 3]}
+          />
+        </bufferGeometry>
+        <pointsMaterial
+          key={isLightTheme ? 'light' : 'dark'}
+          size={isLightTheme ? 0.10 : 0.08}
+          vertexColors={true}
+          transparent={true}
+          opacity={isLightTheme ? 0.65 : 0.80}
+          sizeAttenuation={true}
+          depthWrite={false}
+          blending={isLightTheme ? THREE.NormalBlending : THREE.AdditiveBlending}
+          map={particleTexture}
+        />
+      </points>
 
-      {/* Elegant Concentric Gold Rings */}
-      <mesh ref={ringRef} position={[0, 0, -6]}>
-        <ringGeometry args={[6.0, 6.04, 64]} />
-        <meshBasicMaterial color="#D4AF37" transparent opacity={0.03} side={THREE.DoubleSide} />
-      </mesh>
-      <mesh ref={ringRef2} position={[0, 0, -5.8]}>
-        <ringGeometry args={[4.2, 4.22, 64]} />
-        <meshBasicMaterial color="#e6c35c" transparent opacity={0.02} side={THREE.DoubleSide} />
-      </mesh>
-      
-      {/* Volumetric ambient gold light ray simulations */}
-      <mesh position={[-4, 4, -8]} rotation={[0.5, 0, 0.4]}>
-        <cylinderGeometry args={[0.01, 1.5, 12, 32]} />
-        <meshBasicMaterial
-          color="#e6c35c"
-          transparent
-          opacity={0.02}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
-      <mesh position={[4, 4, -8]} rotation={[0.5, 0, -0.4]}>
-        <cylinderGeometry args={[0.01, 1.5, 12, 32]} />
-        <meshBasicMaterial
-          color="#D4AF37"
-          transparent
-          opacity={0.02}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
     </>
   );
 }

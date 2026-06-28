@@ -221,7 +221,12 @@ if (typeof window !== 'undefined') {
   try {
     const storedOffers = localStorage.getItem('teja_offersData');
     if (storedOffers) {
-      parsedOffers = JSON.parse(storedOffers);
+      const parsed = JSON.parse(storedOffers);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        parsedOffers = parsed;
+      } else {
+        localStorage.setItem('teja_offersData', JSON.stringify(defaultOffers));
+      }
     } else {
       localStorage.setItem('teja_offersData', JSON.stringify(defaultOffers));
     }
@@ -235,7 +240,12 @@ if (typeof window !== 'undefined') {
   try {
     const storedDeals = localStorage.getItem('teja_limitedDeals');
     if (storedDeals) {
-      parsedLimitedDeals = JSON.parse(storedDeals);
+      const parsed = JSON.parse(storedDeals);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        parsedLimitedDeals = parsed;
+      } else {
+        localStorage.setItem('teja_limitedDeals', JSON.stringify(defaultLimitedDeals));
+      }
     } else {
       localStorage.setItem('teja_limitedDeals', JSON.stringify(defaultLimitedDeals));
     }

@@ -13,6 +13,30 @@ export default function JewelleryGrid({ selectedCategory, onViewDetails }) {
   // Filter products by selected category
   const filteredProducts = jewelleryData.filter(product => {
     if (selectedCategory === 'All') return true;
+    
+    const cat = selectedCategory.toLowerCase();
+    const name = product.name.toLowerCase();
+    const prodCat = product.category.toLowerCase();
+    
+    if (cat === 'rings') {
+      return (name.includes('ring') && !name.includes('earring')) || name.includes('pendant');
+    }
+    if (cat === 'necklaces') {
+      return name.includes('necklace') || name.includes('choker') || name.includes('chain');
+    }
+    if (cat === 'bangles') {
+      return name.includes('bangle') || name.includes('bracelet');
+    }
+    if (cat === 'earrings') {
+      return name.includes('earring') || name.includes('jhumka');
+    }
+    if (cat === 'bridal') {
+      return prodCat.includes('bridal') || name.includes('bridal') || name.includes('choker');
+    }
+    if (cat === 'silver') {
+      return prodCat.includes('silver') || name.includes('silver') || name.includes('anklet');
+    }
+    
     return product.category === selectedCategory;
   });
 
