@@ -106,10 +106,10 @@ export default function WhyChooseUs() {
       {/* Section Header */}
       <div className="why-header max-w-3xl mx-auto text-center mb-16 md:mb-24">
         <div className="inline-block mb-3 px-4 py-1 rounded-full bg-luxury-gold/10 border border-luxury-gold/20 text-[10px] tracking-[0.25em] text-luxury-gold uppercase font-semibold">
-          THE TEJA ADVANTAGE
+          THE ANIL ADVANTAGE
         </div>
         <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-6 tracking-wide uppercase">
-          Why Choose <span className="text-gradient-gold">Teja Digitals</span>
+          Why Choose <span className="text-gradient-gold">Anil Mobiles</span>
         </h2>
         <p className="text-slate-300 text-sm md:text-base tracking-wide max-w-2xl mx-auto font-light leading-relaxed">
           We combine cutting-edge tech, luxury styling, and unmatched reliability to curate a shopping experience worthy of our elite clientele.

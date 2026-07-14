@@ -4,13 +4,12 @@ import { Star } from 'lucide-react';
 const marqueeItems = [
   "MOBILES",
   "ELECTRONICS",
-  "FURNITURE",
-  "JEWELLERY",
-  "FASHION & CLOTHING",
-  "TEJA DIGITALS",
+  "ANIL MOBILES",
   "GENUINE PRODUCTS",
   "UNCOMPROMISED QUALITY",
   "TRUSTED EXPERIENCE",
+  "LATEST SMARTPHONES",
+  "SMART GADGETS",
 ];
 
 export default function MarqueeStrip() {
@@ -28,7 +27,7 @@ export default function MarqueeStrip() {
           {doubleItems.map((item, idx) => (
             <div key={idx} className="flex items-center space-x-6 shrink-0">
               <span className={`font-display font-bold text-sm md:text-base tracking-[0.3em] uppercase ${
-                item === 'TEJA DIGITALS' 
+                item === 'ANIL MOBILES' 
                   ? 'text-gradient-gold drop-shadow-[0_0_10px_rgba(230,195,92,0.3)]' 
                   : item === 'GENUINE PRODUCTS' || item === 'UNCOMPROMISED QUALITY' || item === 'TRUSTED EXPERIENCE'
                     ? 'text-slate-400 font-light'

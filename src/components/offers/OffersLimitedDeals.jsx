@@ -60,8 +60,8 @@ export default function OffersLimitedDeals() {
   }, []);
 
   const handleClaim = (deal) => {
-    const number = '917036356681'; // WhatsApp number: 7036356681
-    const text = `Hello Teja Digitals! I want to claim the Limited Time Flash Deal for:
+    const number = '919505028143'; // WhatsApp number: 7036356681
+    const text = `Hello Anil Mobiles! I want to claim the Limited Time Flash Deal for:
 *${deal.name}* at the special price of *${deal.price}* (originally ${deal.originalPrice}, ${deal.discount}).
 Please reserve this item for me. Thank you!`;
     const encoded = encodeURIComponent(text);

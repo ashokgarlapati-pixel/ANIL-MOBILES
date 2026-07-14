@@ -12,7 +12,7 @@ const offers = [
     icon: <Sparkles className="w-5 h-5 text-luxury-blue" />,
     color: "from-luxury-blue/20 to-luxury-purple/10 border-luxury-blue/30 shadow-luxury-blue/10",
     glowColor: "rgba(0, 240, 255, 0.15)",
-    waText: "Hello Teja Digitals! I would like to pre-book the Samsung Galaxy S25 series and claim the instant showroom discount package."
+    waText: "Hello Anil Mobiles! I would like to pre-book the Samsung Galaxy S25 series and claim the instant showroom discount package."
   },
   {
     tag: "EMI PRIVILEGE",
@@ -23,7 +23,7 @@ const offers = [
     icon: <Percent className="w-5 h-5 text-luxury-purple" />,
     color: "from-luxury-purple/20 to-luxury-pink/10 border-luxury-purple/30 shadow-luxury-purple/10",
     glowColor: "rgba(112, 0, 255, 0.15)",
-    waText: "Hello Teja Digitals! I want to check out the No-Cost EMI options and exchange offers for home electronics."
+    waText: "Hello Anil Mobiles! I want to check out the No-Cost EMI options and exchange offers for home electronics."
   },
   {
     tag: "HOUSEWARMING GIFT",
@@ -34,7 +34,7 @@ const offers = [
     icon: <Tag className="w-5 h-5 text-luxury-gold" />,
     color: "from-luxury-gold/20 to-amber-500/10 border-luxury-gold/30 shadow-luxury-gold/10",
     glowColor: "rgba(230, 195, 92, 0.15)",
-    waText: "Hello Teja Digitals! I want to order custom furniture and claim the free Solid Wood Coffee Table housewarming offer."
+    waText: "Hello Anil Mobiles! I want to order custom furniture and claim the free Solid Wood Coffee Table housewarming offer."
   },
   {
     tag: "SPECIAL LAUNCH",
@@ -45,7 +45,7 @@ const offers = [
     icon: <ShieldCheck className="w-5 h-5 text-emerald-400" />,
     color: "from-emerald-500/20 to-teal-500/10 border-emerald-500/30 shadow-emerald-500/10",
     glowColor: "rgba(16, 185, 129, 0.15)",
-    waText: "Hello Teja Digitals! I want to inquire about the fashion Buy 1 Get 1 free offer and gold ornament making charges discount."
+    waText: "Hello Anil Mobiles! I want to inquire about the fashion Buy 1 Get 1 free offer and gold ornament making charges discount."
   }
 ];
 
@@ -63,7 +63,7 @@ export default function OffersModal({ isOpen, onClose }) {
   }, [isOpen]);
 
   const handleClaim = (waText) => {
-    const waNumber = '917036356681'; // WhatsApp Desk
+    const waNumber = '919505028143'; // WhatsApp Desk
     const encoded = encodeURIComponent(waText);
     window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
   };
@@ -112,7 +112,7 @@ export default function OffersModal({ isOpen, onClose }) {
                 Active Showroom <span className="text-gradient-gold">Offers</span>
               </h2>
               <p className="text-slate-400 text-xs md:text-sm font-sans font-light mt-2 max-w-xl">
-                Redeem these limited-time deals at the Teja Digitals showroom or claim them directly via WhatsApp consultation.
+                Redeem these limited-time deals at the Anil Mobiles showroom or claim them directly via WhatsApp consultation.
               </p>
             </div>
 

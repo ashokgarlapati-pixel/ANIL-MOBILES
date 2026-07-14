@@ -243,20 +243,20 @@ const defaultFurniture = [
 let parsedFurniture = defaultFurniture;
 if (typeof window !== 'undefined') {
   try {
-    const stored = localStorage.getItem('teja_furnitureData');
+    const stored = localStorage.getItem('anil_furnitureData');
     if (stored) {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed) && parsed.length > 0) {
         parsedFurniture = parsed;
       } else {
-        localStorage.setItem('teja_furnitureData', JSON.stringify(defaultFurniture));
+        localStorage.setItem('anil_furnitureData', JSON.stringify(defaultFurniture));
       }
     } else {
-      localStorage.setItem('teja_furnitureData', JSON.stringify(defaultFurniture));
+      localStorage.setItem('anil_furnitureData', JSON.stringify(defaultFurniture));
     }
   } catch (e) {
     console.error("Error parsing furnitureData from localStorage, resetting to defaults:", e);
-    localStorage.removeItem('teja_furnitureData');
+    localStorage.removeItem('anil_furnitureData');
     parsedFurniture = defaultFurniture;
   }
 }

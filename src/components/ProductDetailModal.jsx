@@ -449,8 +449,8 @@ export default function ProductDetailModal({ categoryId, isOpen, onClose, initia
 
   // WhatsApp click handler
   const handleWhatsAppInquiry = () => {
-    const number = '917036356681'; // WhatsApp number provided: 7036356681
-    const text = `Hello Teja Digitals! I am browsing your premium website showroom and would like to inquire about customized pricing, availability, and delivery options for the:
+    const number = '919505028143'; // WhatsApp number provided: 7036356681
+    const text = `Hello Anil Mobiles! I am browsing your premium website showroom and would like to inquire about customized pricing, availability, and delivery options for the:
 *${activeProduct.name}* (${activeProduct.price}) in the ${categoryId.toUpperCase()} collection.
 
 Thank you!`;
@@ -460,7 +460,7 @@ Thank you!`;
 
   // Dialer click handler
   const handleCallInquiry = () => {
-    window.open('tel:+919618229777', '_self'); // Call number provided: 9618229777
+    window.open('tel:+919505028143', '_self'); // Call number provided: 9618229777
   };
 
   if (typeof window === 'undefined') return null;
@@ -496,37 +496,57 @@ Thank you!`;
               <X className="w-4 h-4" />
             </button>
 
-            {/* Left Column: Interactive Product Visual Container (Lg: 50% width) */}
-            <div className="w-full lg:w-1/2 bg-gradient-to-br from-slate-950 via-luxury-navy to-slate-950 p-8 flex flex-col justify-between items-center relative overflow-hidden border-b lg:border-b-0 lg:border-r border-white/5 min-h-[300px] lg:min-h-full">
-              {/* Grid overlay mesh effect */}
-              <div className="absolute inset-0 bg-noise opacity-5 pointer-events-none" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(112,0,255,0.06)_0%,transparent_70%)] pointer-events-none" />
-              
-              {/* TOP LABELS */}
-              <div className="w-full flex justify-between items-start z-10">
-                <span className="text-[9px] font-mono tracking-[0.25em] text-slate-400 uppercase">
-                  TEJA DIGITAL SHOWROOM
+            {/* Left Column: Product Image / Visual (Lg: 50% width) */}
+            <div className="w-full lg:w-1/2 relative overflow-hidden border-b lg:border-b-0 lg:border-r border-white/5 min-h-[300px] lg:min-h-full flex flex-col">
+              {activeProduct.image ? (
+                <>
+                  {/* Full-bleed product image */}
+                  <img
+                    src={activeProduct.image}
+                    alt={activeProduct.name}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                  />
+                  {/* Top fade for label readability */}
+                  <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/70 to-transparent pointer-events-none z-10" />
+                  {/* Bottom fade for tagline readability */}
+                  <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 to-transparent pointer-events-none z-10" />
+                </>
+              ) : (
+                /* Fallback dark background for SVG visuals */
+                <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-luxury-navy to-slate-950">
+                  <div className="absolute inset-0 bg-noise opacity-5 pointer-events-none" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(112,0,255,0.06)_0%,transparent_70%)] pointer-events-none" />
+                </div>
+              )}
+
+              {/* TOP LABELS — always shown above image */}
+              <div className="relative z-20 flex justify-between items-start p-6">
+                <span className="text-[9px] font-mono tracking-[0.25em] text-slate-300 uppercase drop-shadow">
+                  ANIL MOBILES SHOWROOM
                 </span>
-                <span className="flex items-center space-x-1 text-[9px] font-mono tracking-[0.2em] text-luxury-gold uppercase">
+                <span className="flex items-center space-x-1 text-[9px] font-mono tracking-[0.2em] text-luxury-gold uppercase drop-shadow">
                   <Sparkles className="w-3 h-3 text-luxury-gold animate-pulse" />
                   <span>VIP ASSET</span>
                 </span>
               </div>
 
-              {/* CENTER ACTIVE PRODUCT SCENERY */}
-              <div className="my-auto py-4">
-                <ProductVisual 
-                  type={activeProduct.visualType} 
-                  colorClass={activeProduct.visualColor} 
-                />
-              </div>
+              {/* SVG visual centered (only when no image) */}
+              {!activeProduct.image && (
+                <div className="flex-1 flex items-center justify-center">
+                  <ProductVisual
+                    type={activeProduct.visualType}
+                    colorClass={activeProduct.visualColor}
+                  />
+                </div>
+              )}
 
-              {/* BOTTOM TAGLINES */}
-              <div className="w-full text-center z-10">
-                <p className="text-[10px] font-mono tracking-[0.3em] text-luxury-blue uppercase mb-1">
+              {/* BOTTOM TAGLINES — always shown above image */}
+              <div className="relative z-20 mt-auto p-6 text-center">
+                <p className="text-[10px] font-mono tracking-[0.3em] text-luxury-blue uppercase mb-1 drop-shadow">
                   SPECIFICATION MODEL
                 </p>
-                <h4 className="font-display font-medium text-xs text-slate-300 uppercase tracking-widest">
+                <h4 className="font-display font-medium text-xs text-slate-200 uppercase tracking-widest drop-shadow">
                   {activeProduct.tagline}
                 </h4>
               </div>

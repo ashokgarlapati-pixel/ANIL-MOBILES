@@ -32,12 +32,12 @@ export default function ElectronicsContactCTA() {
   }, []);
 
   const handleCall = () => {
-    window.open('tel:+919618229777', '_self');
+    window.open('tel:+919505028143', '_self');
   };
 
   const handleWhatsApp = () => {
-    const waNumber = '917036356681';
-    const text = "Hello Teja Digitals! I want to talk to an electronics expert to consult on deals and deliveries.";
+    const waNumber = '919505028143';
+    const text = "Hello Anil Mobiles! I want to talk to an electronics expert to consult on deals and deliveries.";
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
   };

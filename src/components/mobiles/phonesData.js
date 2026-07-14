@@ -264,20 +264,20 @@ const defaultPhones = [
 let parsedPhones = defaultPhones;
 if (typeof window !== 'undefined') {
   try {
-    const stored = localStorage.getItem('teja_phonesData');
+    const stored = localStorage.getItem('anil_phonesData');
     if (stored) {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed) && parsed.length > 0) {
         parsedPhones = parsed;
       } else {
-        localStorage.setItem('teja_phonesData', JSON.stringify(defaultPhones));
+        localStorage.setItem('anil_phonesData', JSON.stringify(defaultPhones));
       }
     } else {
-      localStorage.setItem('teja_phonesData', JSON.stringify(defaultPhones));
+      localStorage.setItem('anil_phonesData', JSON.stringify(defaultPhones));
     }
   } catch (e) {
     console.error("Error parsing phonesData from localStorage, resetting to defaults:", e);
-    localStorage.removeItem('teja_phonesData');
+    localStorage.removeItem('anil_phonesData');
     parsedPhones = defaultPhones;
   }
 }

@@ -1,19 +1,16 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sparkles, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sparkles } from 'lucide-react';
 
 const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'Mobiles', href: '/mobiles' },
   { name: 'Electronics', href: '/electronics' },
-  { name: 'Furniture', href: '/furniture' },
-  { name: 'Jewellery', href: '/jewellery' },
-  { name: 'Fashion', href: '/fashion' },
   { name: 'Contact', href: '/contact' },
 ];
 
-export default function Navbar({ isLightTheme, toggleTheme }) {
+export default function Navbar({ isLightTheme }) {
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const location = useLocation();
@@ -42,46 +39,6 @@ export default function Navbar({ isLightTheme, toggleTheme }) {
     }
   };
 
-  const ThemeToggle = () => (
-    <button
-      onClick={toggleTheme}
-      className={`p-2.5 rounded-full transition-all duration-300 focus:outline-none cursor-pointer border hover:scale-105 active:scale-95 ${
-        isLightTheme 
-          ? 'border-amber-900/10 text-amber-950 bg-white/40 hover:bg-amber-900/10 shadow-sm' 
-          : 'border-white/5 text-slate-300 bg-black/10 hover:bg-white/10 hover:text-white shadow-[0_0_15px_rgba(0,0,0,0.2)]'
-      }`}
-      aria-label="Toggle Theme"
-      id="theme-toggle-btn"
-    >
-      <div className="relative w-4 h-4 flex items-center justify-center">
-        <AnimatePresence mode="wait" initial={false}>
-          {isLightTheme ? (
-            <motion.div
-              key="sun"
-              initial={{ rotate: -90, scale: 0, opacity: 0 }}
-              animate={{ rotate: 0, scale: 1, opacity: 1 }}
-              exit={{ rotate: 90, scale: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="absolute"
-            >
-              <Sun className="w-4 h-4 text-luxury-gold stroke-[2.5]" />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="moon"
-              initial={{ rotate: 90, scale: 0, opacity: 0 }}
-              animate={{ rotate: 0, scale: 1, opacity: 1 }}
-              exit={{ rotate: -90, scale: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="absolute"
-            >
-              <Moon className="w-4 h-4 text-luxury-blue stroke-[2.5]" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </button>
-  );
 
   return (
     <>
@@ -102,12 +59,10 @@ export default function Navbar({ isLightTheme, toggleTheme }) {
           className="relative flex items-center space-x-2 group"
         >
           <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-luxury-blue to-luxury-purple flex items-center justify-center font-display font-bold text-sm text-white shadow-[0_0_15px_rgba(0,240,255,0.4)] group-hover:scale-115 transition-transform duration-300">
-            T
+            A
           </div>
-          <span className={`font-display font-extrabold text-lg md:text-xl tracking-[0.15em] transition-colors duration-300 ${
-            isLightTheme ? 'text-amber-950' : 'text-white group-hover:text-luxury-blue'
-          }`}>
-            TEJA<span className="text-luxury-gold ml-1.5 font-normal tracking-[0.1em]">DIGITALS</span>
+          <span className="font-display font-extrabold text-lg md:text-xl tracking-[0.15em] text-amber-950">
+            ANIL<span className="text-luxury-gold ml-1.5 font-normal tracking-[0.1em]">MOBILES</span>
           </span>
         </Link>
 
@@ -144,9 +99,8 @@ export default function Navbar({ isLightTheme, toggleTheme }) {
           ))}
         </div>
 
-        {/* Desktop CTA Button & Theme Toggle */}
+        {/* Desktop CTA Button */}
         <div className="hidden lg:flex items-center space-x-6">
-          <ThemeToggle />
           <div className="relative group">
             {/* Highly attractive pulsating glow backdrop overlay */}
             <span className="absolute -inset-0.5 rounded-full bg-gradient-to-r from-luxury-gold via-amber-500 to-yellow-400 opacity-80 blur-[8px] group-hover:blur-[12px] animate-pulse transition-all duration-300" />
@@ -165,9 +119,8 @@ export default function Navbar({ isLightTheme, toggleTheme }) {
           </div>
         </div>
 
-        {/* Mobile Hamburger Menu & Theme Toggle */}
+        {/* Mobile Hamburger Menu */}
         <div className="flex items-center space-x-3 lg:hidden relative z-50">
-          <ThemeToggle />
           <button
             onClick={toggleMenu}
             className={`p-2 focus:outline-none ${
@@ -187,7 +140,7 @@ export default function Navbar({ isLightTheme, toggleTheme }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4, ease: 'easeInOut' }}
-            className={`fixed inset-0 z-[1001] lg:hidden flex flex-col justify-center items-center backdrop-blur-2xl px-6 ${
+            className={`fixed inset-0 z-[1001] lg:hidden flex flex-col items-center backdrop-blur-2xl px-6 pt-24 overflow-y-auto ${
               isLightTheme ? 'bg-[#FAF6EE]/95 text-amber-950' : 'bg-luxury-black/95 text-white'
             }`}
           >
@@ -195,7 +148,7 @@ export default function Navbar({ isLightTheme, toggleTheme }) {
             <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-64 h-64 bg-luxury-purple/5 rounded-full blur-[80px] pointer-events-none" />
             <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-64 h-64 bg-luxury-blue/5 rounded-full blur-[80px] pointer-events-none" />
 
-            <div className="flex flex-col space-y-6 text-center z-10">
+            <div className="flex flex-col space-y-6 text-center z-10 w-full pb-10">
               {navLinks.map((link, index) => (
                 <motion.div
                   key={link.name}

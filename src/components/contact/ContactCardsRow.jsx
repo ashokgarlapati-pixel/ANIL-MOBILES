@@ -33,7 +33,7 @@ const contactDetails = [
     tagline: 'Direct audio consultations',
     btnLabel: 'Tap to Call',
     action: () => {
-      window.open('tel:+919618229777', '_self');
+      window.open('tel:+919505028143', '_self');
     },
     color: 'from-sky-500 to-indigo-500',
     glow: 'rgba(14, 165, 233, 0.15)'
@@ -46,8 +46,8 @@ const contactDetails = [
     tagline: 'Order bookings & queries',
     btnLabel: 'Chat on WhatsApp',
     action: () => {
-      const waNumber = '917036356681';
-      const text = "Hello Teja Digitals! I want to consult regarding product availability and custom specifications.";
+      const waNumber = '919505028143';
+      const text = "Hello Anil Mobiles! I want to consult regarding product availability and custom specifications.";
       const encoded = encodeURIComponent(text);
       window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
     },
@@ -58,11 +58,11 @@ const contactDetails = [
     type: 'instagram',
     icon: Instagram,
     title: 'Official Instagram',
-    value: '@teja_digitals',
+    value: '@anil_mobiles_and_electronics',
     tagline: 'Follow our premium collections',
     btnLabel: 'Follow Us',
     action: () => {
-      window.open('https://www.instagram.com/teja_digitals/', '_blank');
+      window.open('https://www.instagram.com/anil_mobiles_and_electronics/', '_blank');
     },
     color: 'from-purple-500 to-pink-500',
     glow: 'rgba(168, 85, 247, 0.15)'

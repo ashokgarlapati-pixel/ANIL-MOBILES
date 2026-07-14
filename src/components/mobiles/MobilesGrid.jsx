@@ -81,8 +81,8 @@ export default function MobilesGrid({ selectedBrand, onViewDetails }) {
 
   // WhatsApp Order Link Generator
   const handleOrder = (phone) => {
-    const waNumber = '917036356681'; // WhatsApp: 7036356681
-    const text = `Hello Teja Digitals! I want to order the:
+    const waNumber = '919505028143'; // WhatsApp: 7036356681
+    const text = `Hello Anil Mobiles! I want to order the:
 *${phone.name}* (${phone.price}) from your Mobile Showroom catalog.
 Please let me know availability and delivery options.`;
     const encoded = encodeURIComponent(text);

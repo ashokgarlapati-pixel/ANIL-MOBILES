@@ -33,11 +33,11 @@ export default function ContactForm() {
     // Save query to localStorage
     let queries = [];
     try {
-      const stored = localStorage.getItem('teja_queries');
+      const stored = localStorage.getItem('anil_queries');
       queries = stored ? JSON.parse(stored) : [];
       if (!Array.isArray(queries)) queries = [];
     } catch (e) {
-      console.error("Error parsing teja_queries from localStorage:", e);
+      console.error("Error parsing anil_queries from localStorage:", e);
       queries = [];
     }
     const newQuery = {
@@ -49,7 +49,7 @@ export default function ContactForm() {
       date: new Date().toLocaleString(),
     };
     queries.push(newQuery);
-    localStorage.setItem('teja_queries', JSON.stringify(queries));
+    localStorage.setItem('anil_queries', JSON.stringify(queries));
 
     // Simulate API loading call
     setTimeout(() => {

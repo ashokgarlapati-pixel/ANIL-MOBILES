@@ -156,20 +156,20 @@ const defaultFashion = [
 let parsedFashion = defaultFashion;
 if (typeof window !== 'undefined') {
   try {
-    const stored = localStorage.getItem('teja_fashionData');
+    const stored = localStorage.getItem('anil_fashionData');
     if (stored) {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed) && parsed.length > 0) {
         parsedFashion = parsed;
       } else {
-        localStorage.setItem('teja_fashionData', JSON.stringify(defaultFashion));
+        localStorage.setItem('anil_fashionData', JSON.stringify(defaultFashion));
       }
     } else {
-      localStorage.setItem('teja_fashionData', JSON.stringify(defaultFashion));
+      localStorage.setItem('anil_fashionData', JSON.stringify(defaultFashion));
     }
   } catch (e) {
     console.error("Error parsing fashionData from localStorage, resetting to defaults:", e);
-    localStorage.removeItem('teja_fashionData');
+    localStorage.removeItem('anil_fashionData');
     parsedFashion = defaultFashion;
   }
 }

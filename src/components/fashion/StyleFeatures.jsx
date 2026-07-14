@@ -73,7 +73,7 @@ export default function StyleFeatures() {
       {/* Header */}
       <div className="text-center mb-16">
         <h2 className="text-3xl md:text-4xl font-display font-extrabold text-white tracking-widest uppercase mb-4">
-          The Teja Style Standard
+          The Anil Style Standard
         </h2>
         <p className="text-slate-400 text-sm max-w-xl mx-auto font-sans font-light">
           Enjoy premium fabrics, precise in-house tailoring services, and personalized designer consultations.

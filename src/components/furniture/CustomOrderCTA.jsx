@@ -32,8 +32,8 @@ export default function CustomOrderCTA() {
   }, []);
 
   const handleEnquiry = () => {
-    const waNumber = '917036356681'; // WhatsApp link support
-    const text = "Hello Teja Digitals! I want a custom sized/colored furniture piece. Please help me consult with a designer.";
+    const waNumber = '919505028143'; // WhatsApp link support
+    const text = "Hello Anil Mobiles! I want a custom sized/colored furniture piece. Please help me consult with a designer.";
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
   };

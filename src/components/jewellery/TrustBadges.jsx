@@ -73,7 +73,7 @@ export default function TrustBadges() {
       {/* Header */}
       <div className="text-center mb-16">
         <div className="inline-block mb-3 px-4 py-1 rounded-full bg-luxury-gold/10 border border-luxury-gold/20 text-[10px] tracking-[0.25em] text-luxury-gold uppercase font-semibold">
-          The Teja Assurance
+          The Anil Assurance
         </div>
         <h2 className="text-3xl md:text-4xl font-serif font-extrabold text-amber-950 dark:text-white tracking-wide uppercase mb-4">
           Uncompromised Trust

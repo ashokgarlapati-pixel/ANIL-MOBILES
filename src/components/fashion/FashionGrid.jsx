@@ -74,8 +74,8 @@ export default function FashionGrid({ selectedCategory, onViewDetails }) {
   };
 
   const handleEnquiry = (product) => {
-    const waNumber = '917036356681'; // WhatsApp number: 7036356681
-    const text = `Hello Teja Digitals! I am interested in ordering the:
+    const waNumber = '919505028143'; // WhatsApp number: 7036356681
+    const text = `Hello Anil Mobiles! I am interested in ordering the:
 *${product.name}* (${product.price}) from your Fashion showroom catalog.
 Could you please check size availability and delivery timeline for this item?`;
     const encoded = encodeURIComponent(text);

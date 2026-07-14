@@ -54,8 +54,8 @@ export default function ContactSection() {
   }, []);
 
   const handleWhatsApp = () => {
-    const phoneNumber = '917036356681'; // User's real WhatsApp number
-    const message = 'Hello Teja Digitals, I would like to inquire about your premium products and showroom collections!';
+    const phoneNumber = '919505028143';
+    const message = 'Hello Anil Mobiles! I would like to inquire about your premium products and showroom collections!';
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
   };
@@ -97,7 +97,7 @@ export default function ContactSection() {
           {/* Top of Card */}
           <div className="flex justify-between items-start z-10">
             <div>
-              <span className="font-display font-black text-white tracking-[0.2em] text-sm uppercase block">TEJA DIGITALS</span>
+              <span className="font-display font-black text-white tracking-[0.2em] text-sm uppercase block">ANIL MOBILES</span>
               <span className="text-[8px] text-slate-400 tracking-[0.3em] uppercase">VIP EXPERIENCE ACCESS</span>
             </div>
             {/* Holographic SVG Chip */}
@@ -115,10 +115,10 @@ export default function ContactSection() {
               <span>SHOWROOM HOURS</span>
             </div>
             <p className="text-white font-medium text-sm tracking-wide font-sans">
-              Open Daily: 10:00 AM — 9:00 PM
+              Open Daily: 9:00 AM — 11:00 PM
             </p>
             <p className="text-[10px] text-slate-400 mt-1 italic tracking-wider">
-              Appointments highly recommended for VIP consultation.
+              Walk-in welcome. Call ahead for faster service.
             </p>
           </div>
 
@@ -155,15 +155,15 @@ export default function ContactSection() {
               </div>
               <div>
                 <span className="text-[10px] text-slate-400 tracking-wider uppercase block mb-1">Direct Call Line</span>
-                <a href="tel:+919618229777" className="text-white hover:text-luxury-blue font-medium text-sm tracking-wider transition-colors duration-300">
-                  +91 96182 29777
+                <a href="tel:+919505028143" className="text-white hover:text-luxury-blue font-medium text-sm tracking-wider transition-colors duration-300">
+                  +91 95050 28143
                 </a>
               </div>
             </div>
 
             {/* Instagram Option */}
             <a 
-              href="https://www.instagram.com/teja_digitals" 
+              href="https://www.instagram.com/anil_mobiles_and_electronics" 
               target="_blank" 
               rel="noopener noreferrer"
               className="flex items-start space-x-4 p-4 rounded-xl bg-white/3 hover:bg-white/5 border border-white/5 transition-all duration-300 group"
@@ -174,14 +174,14 @@ export default function ContactSection() {
               <div>
                 <span className="text-[10px] text-slate-400 tracking-wider uppercase block mb-1">Official Instagram</span>
                 <span className="text-white group-hover:text-luxury-purple font-medium text-sm tracking-wider transition-colors duration-300 block">
-                  @teja_digitals
+                  @anil_mobiles_and_electronics
                 </span>
               </div>
             </a>
 
             {/* Location Option */}
-            <a 
-              href="https://maps.app.goo.gl/neL4m92qRX3c91cj7" 
+                <a 
+              href="https://maps.app.goo.gl/aeuUW7s" 
               target="_blank" 
               rel="noopener noreferrer"
               className="flex items-start space-x-4 p-4 rounded-xl bg-white/3 hover:bg-white/5 border border-white/5 transition-all duration-300 md:col-span-2 group"
@@ -192,7 +192,7 @@ export default function ContactSection() {
               <div>
                 <span className="text-[10px] text-slate-400 tracking-wider uppercase block mb-1">Showroom Address (Open Google Maps)</span>
                 <p className="text-white font-light text-sm tracking-wide leading-relaxed group-hover:text-luxury-gold transition-colors duration-300">
-                  Katuru Rd, beside Reliance Mart, Vuyyuru, Andhra Pradesh 521165
+                  OPP SBI BANK, Vuyyuru, Krishna District, Andhra Pradesh 521165
                 </p>
               </div>
             </a>
@@ -220,14 +220,14 @@ export default function ContactSection() {
         <div className="space-y-2">
           <div className="flex items-center justify-center md:justify-start space-x-2">
             <div className="w-6 h-6 rounded-md bg-gradient-to-tr from-luxury-blue to-luxury-purple flex items-center justify-center font-display font-bold text-xs text-white shadow-md">
-              T
+              A
             </div>
             <span className="font-display font-bold tracking-[0.2em] text-white text-base">
-              TEJA<span className="text-luxury-gold ml-1">DIGITALS</span>
+              ANIL<span className="text-luxury-gold ml-1">MOBILES</span>
             </span>
           </div>
           <p className="text-xs text-slate-500 tracking-wider">
-            Premium Furniture, Smart Electronics & Luxury Clothing Brand.
+            Premium Mobiles & Smart Electronics.
           </p>
         </div>
 
@@ -292,7 +292,7 @@ export default function ContactSection() {
 
       {/* Copyright Strip */}
       <div className="max-w-7xl mx-auto mt-6 text-center text-[9px] text-slate-600 font-mono tracking-widest uppercase relative z-10">
-        <span>&copy; {new Date().getFullYear()} TEJA DIGITALS. ALL RIGHTS RESERVED. DESIGNED FOR ULTIMATE FUTURISTIC LUXURY.</span>
+        <span>&copy; {new Date().getFullYear()} ANIL MOBILES. ALL RIGHTS RESERVED. YOUR TRUSTED MOBILE & ELECTRONICS DESTINATION.</span>
       </div>
     </section>
   );

@@ -74,7 +74,7 @@ export default function WhyBuyMobiles() {
       {/* Header */}
       <div className="text-center mb-16">
         <h2 className="text-3xl md:text-4xl font-display font-extrabold text-white tracking-widest uppercase mb-4">
-          Why Choose Teja Digitals
+          Why Choose Anil Mobiles
         </h2>
         <p className="text-slate-400 text-sm max-w-xl mx-auto font-sans font-light">
           Enjoy a premium purchasing experience with complete peace of mind, expert care, and payment flexibility.

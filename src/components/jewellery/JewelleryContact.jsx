@@ -3,12 +3,12 @@ import { Phone, MessageCircle, MapPin, Sparkles } from 'lucide-react';
 
 export default function JewelleryContact() {
   const handleCall = () => {
-    window.open('tel:+919618229777', '_self');
+    window.open('tel:+919505028143', '_self');
   };
 
   const handleWhatsApp = () => {
-    const waNumber = '917036356681'; // WhatsApp Support
-    const text = "Hello Teja Digitals! I want to inquire about direct pricing and customizations for your premium Jewellery items.";
+    const waNumber = '919505028143'; // WhatsApp Support
+    const text = "Hello Anil Mobiles! I want to inquire about direct pricing and customizations for your premium Jewellery items.";
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
   };
@@ -46,8 +46,8 @@ export default function JewelleryContact() {
               <div>
                 <h4 className="font-bold text-xs tracking-wider uppercase text-amber-950 mb-1 group-hover/map:text-luxury-gold transition-colors duration-300">SHOWROOM ADDR</h4>
                 <p className="text-amber-900/70 text-xs leading-relaxed font-light group-hover/map:text-amber-950 transition-colors duration-300">
-                  TEJA DIGITALS, Premium Jewellery Section,<br />
-                  Kuchipudi, Andhra Pradesh, India.
+                  Anil Mobiles, Premium Jewellery Section,<br />
+                  OPP SBI BANK, Vuyyuru, Krishna District, AP 521165, India.
                 </p>
               </div>
             </div>

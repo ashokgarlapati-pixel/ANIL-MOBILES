@@ -4,11 +4,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 // Mock list of categories for selector
 const categoriesList = [
-  { id: 'mobiles', name: 'Mobiles', storageKey: 'teja_phonesData' },
-  { id: 'electronics', name: 'Electronics', storageKey: 'teja_electronicsData' },
-  { id: 'furniture', name: 'Furniture', storageKey: 'teja_furnitureData' },
-  { id: 'jewellery', name: 'Jewellery', storageKey: 'teja_jewelleryData' },
-  { id: 'fashion', name: 'Fashion', storageKey: 'teja_fashionData' },
+  { id: 'mobiles', name: 'Mobiles', storageKey: 'anil_phonesData' },
+  { id: 'electronics', name: 'Electronics', storageKey: 'anil_electronicsData' },
+  { id: 'furniture', name: 'Furniture', storageKey: 'anil_furnitureData' },
+  { id: 'jewellery', name: 'Jewellery', storageKey: 'anil_jewelleryData' },
+  { id: 'fashion', name: 'Fashion', storageKey: 'anil_fashionData' },
 ];
 
 export default function AdminPage() {
@@ -48,7 +48,7 @@ export default function AdminPage() {
 
   // Check login session on mount
   useEffect(() => {
-    const session = sessionStorage.getItem('teja_admin_session');
+    const session = sessionStorage.getItem('anil_admin_session');
     if (session === 'active') {
       setIsLoggedIn(true);
     }
@@ -68,7 +68,7 @@ export default function AdminPage() {
     e.preventDefault();
     if (email === 'ashokgarlapati89@gmail.com' && password === 'nanna@579') {
       setIsLoggedIn(true);
-      sessionStorage.setItem('teja_admin_session', 'active');
+      sessionStorage.setItem('anil_admin_session', 'active');
       setLoginError('');
     } else {
       setLoginError('Invalid email address or password.');
@@ -78,7 +78,7 @@ export default function AdminPage() {
   // Logout handler
   const handleLogout = () => {
     setIsLoggedIn(false);
-    sessionStorage.removeItem('teja_admin_session');
+    sessionStorage.removeItem('anil_admin_session');
   };
 
   // Data Loading Helpers
@@ -98,14 +98,14 @@ export default function AdminPage() {
 
   const loadOffers = () => {
     try {
-      const rawOffers = localStorage.getItem('teja_offersData');
+      const rawOffers = localStorage.getItem('anil_offersData');
       if (rawOffers) setOffersList(JSON.parse(rawOffers));
     } catch (e) {
       console.error("Error loading offers:", e);
       setOffersList([]);
     }
     try {
-      const rawFlash = localStorage.getItem('teja_limitedDeals');
+      const rawFlash = localStorage.getItem('anil_limitedDeals');
       if (rawFlash) setLimitedDealsList(JSON.parse(rawFlash));
     } catch (e) {
       console.error("Error loading flash deals:", e);
@@ -115,7 +115,7 @@ export default function AdminPage() {
 
   const loadQueries = () => {
     try {
-      const raw = localStorage.getItem('teja_queries');
+      const raw = localStorage.getItem('anil_queries');
       if (raw) {
         setQueriesList(JSON.parse(raw));
       } else {
@@ -243,11 +243,11 @@ export default function AdminPage() {
     
     if (isFlash) {
       const updated = limitedDealsList.filter(d => d.id !== id);
-      localStorage.setItem('teja_limitedDeals', JSON.stringify(updated));
+      localStorage.setItem('anil_limitedDeals', JSON.stringify(updated));
       setLimitedDealsList(updated);
     } else {
       const updated = offersList.filter(d => d.id !== id);
-      localStorage.setItem('teja_offersData', JSON.stringify(updated));
+      localStorage.setItem('anil_offersData', JSON.stringify(updated));
       setOffersList(updated);
     }
   };
@@ -274,7 +274,7 @@ export default function AdminPage() {
       } else {
         updated = [newFlash, ...limitedDealsList];
       }
-      localStorage.setItem('teja_limitedDeals', JSON.stringify(updated));
+      localStorage.setItem('anil_limitedDeals', JSON.stringify(updated));
       setLimitedDealsList(updated);
     } else {
       const newOffer = {
@@ -300,7 +300,7 @@ export default function AdminPage() {
       } else {
         updated = [newOffer, ...offersList];
       }
-      localStorage.setItem('teja_offersData', JSON.stringify(updated));
+      localStorage.setItem('anil_offersData', JSON.stringify(updated));
       setOffersList(updated);
     }
 
@@ -313,27 +313,27 @@ export default function AdminPage() {
   const handleDeleteQuery = (id) => {
     if (!window.confirm('Delete this user query from logs?')) return;
     const updated = queriesList.filter(q => q.id !== id);
-    localStorage.setItem('teja_queries', JSON.stringify(updated));
+    localStorage.setItem('anil_queries', JSON.stringify(updated));
     setQueriesList(updated);
   };
 
   const handleQueryWhatsApp = (query) => {
     const waNumber = query.phone.replace(/[^\d]/g, '');
-    const text = `Hello ${query.name}! This is Teja Digitals responding to your enquiry about our ${query.category} collection. How can we assist you further?`;
+    const text = `Hello ${query.name}! This is Anil Mobiles responding to your enquiry about our ${query.category} collection. How can we assist you further?`;
     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   // Reset all database caches to initial static files
   const handleResetDatabase = () => {
     if (!window.confirm('WARNING: This will delete all customized edits and reset all product lists to factory default values. Proceed?')) return;
-    localStorage.removeItem('teja_phonesData');
-    localStorage.removeItem('teja_electronicsData');
-    localStorage.removeItem('teja_furnitureData');
-    localStorage.removeItem('teja_jewelleryData');
-    localStorage.removeItem('teja_fashionData');
-    localStorage.removeItem('teja_offersData');
-    localStorage.removeItem('teja_limitedDeals');
-    localStorage.removeItem('teja_queries');
+    localStorage.removeItem('anil_phonesData');
+    localStorage.removeItem('anil_electronicsData');
+    localStorage.removeItem('anil_furnitureData');
+    localStorage.removeItem('anil_jewelleryData');
+    localStorage.removeItem('anil_fashionData');
+    localStorage.removeItem('anil_offersData');
+    localStorage.removeItem('anil_limitedDeals');
+    localStorage.removeItem('anil_queries');
     window.location.reload();
   };
 
@@ -424,7 +424,7 @@ export default function AdminPage() {
           </div>
           <div className="text-left">
             <h1 className="font-display font-black text-2xl tracking-wider uppercase text-white">
-              Teja Admin Panel
+              Anil Admin Panel
             </h1>
             <p className="text-slate-400 font-sans text-xs font-light tracking-wide">
               Authenticated Session: <span className="text-sky-300 font-bold">ashokgarlapati89@gmail.com</span>

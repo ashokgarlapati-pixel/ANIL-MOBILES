@@ -3,8 +3,8 @@ import { Sparkles, MessageCircle } from 'lucide-react';
 
 export default function BridalCTA() {
   const handleInquiry = () => {
-    const waNumber = '917036356681'; // Support Desk
-    const text = "Hello Teja Digitals! I am planning my wedding and would like to claim the customized Bridal Collection consultation packages.";
+    const waNumber = '919505028143'; // Support Desk
+    const text = "Hello Anil Mobiles! I am planning my wedding and would like to claim the customized Bridal Collection consultation packages.";
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
   };
@@ -30,7 +30,7 @@ export default function BridalCTA() {
           </div>
 
           <h2 className="font-serif font-extrabold text-3xl md:text-5xl text-amber-950 leading-tight uppercase mb-6 tracking-wide">
-            Complete Your Bridal Look with Teja Jewellery
+            Complete Your Bridal Look
           </h2>
           
           <p className="text-amber-900/80 text-sm font-sans font-light leading-relaxed mb-10 tracking-wide">

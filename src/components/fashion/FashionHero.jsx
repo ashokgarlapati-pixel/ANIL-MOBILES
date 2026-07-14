@@ -24,8 +24,8 @@ export default function FashionHero() {
   };
 
   const handleConsult = () => {
-    const waNumber = '917036356681'; // Support Desk
-    const text = "Hello Teja Digitals! I want to check out the new arrivals in the Monsoon 2025 Fashion Collection.";
+    const waNumber = '919505028143'; // Support Desk
+    const text = "Hello Anil Mobiles! I want to check out the new arrivals in the Monsoon 2025 Fashion Collection.";
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
   };
@@ -72,7 +72,7 @@ export default function FashionHero() {
           transition={{ duration: 1.0, delay: 0.8 }}
           className="text-slate-300 text-sm md:text-lg max-w-2xl mx-auto font-sans font-light tracking-wide leading-relaxed mb-12"
         >
-          Men's, Women's, Kids' & Seasonal Collections — All at Teja Digitals
+          Men's, Women's, Kids' & Seasonal Collections — All at Anil Mobiles
         </motion.p>
 
         {/* CTAs */}

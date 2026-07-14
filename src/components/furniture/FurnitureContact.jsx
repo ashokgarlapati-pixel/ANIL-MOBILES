@@ -32,12 +32,12 @@ export default function FurnitureContact() {
   }, []);
 
   const handleCall = () => {
-    window.open('tel:+919618229777', '_self');
+    window.open('tel:+919505028143', '_self');
   };
 
   const handleWhatsApp = () => {
-    const waNumber = '917036356681';
-    const text = "Hello Teja Digitals! I want to visit your furniture showroom. Please guide me with store timings and catalogue samples.";
+    const waNumber = '919505028143';
+    const text = "Hello Anil Mobiles! I want to visit your furniture showroom. Please guide me with store timings and catalogue samples.";
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
   };
@@ -73,7 +73,7 @@ export default function FurnitureContact() {
 
           <div className="flex items-center space-x-2 text-amber-900/80 font-sans text-xs">
             <MapPin className="w-4 h-4 text-luxury-gold" />
-            <span className="tracking-wide">Teja Digitals, Kuchipudi, Andhra Pradesh - 521136</span>
+            <span className="tracking-wide">Anil Mobiles, OPP SBI BANK, Vuyyuru, Krishna District, AP 521165 - 521136</span>
           </div>
         </div>
 

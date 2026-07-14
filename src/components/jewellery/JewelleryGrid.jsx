@@ -98,8 +98,8 @@ export default function JewelleryGrid({ selectedCategory, onViewDetails }) {
   };
 
   const handleInquiry = (product) => {
-    const waNumber = '917036356681'; // Support Desk
-    const text = `Hello Teja Digitals! I am browsing your online Jewellery showcase and would like to inquire about customized pricing, making charges, and availability details for:
+    const waNumber = '919505028143'; // Support Desk
+    const text = `Hello Anil Mobiles! I am browsing your online Jewellery showcase and would like to inquire about customized pricing, making charges, and availability details for:
 *${product.name}* (Price: ${product.price}, Category: ${product.category}).
 
 Thank you!`;

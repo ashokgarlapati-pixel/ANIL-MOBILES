@@ -156,20 +156,20 @@ const defaultJewellery = [
 let parsedJewellery = defaultJewellery;
 if (typeof window !== 'undefined') {
   try {
-    const stored = localStorage.getItem('teja_jewelleryData');
+    const stored = localStorage.getItem('anil_jewelleryData');
     if (stored) {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed) && parsed.length > 0) {
         parsedJewellery = parsed;
       } else {
-        localStorage.setItem('teja_jewelleryData', JSON.stringify(defaultJewellery));
+        localStorage.setItem('anil_jewelleryData', JSON.stringify(defaultJewellery));
       }
     } else {
-      localStorage.setItem('teja_jewelleryData', JSON.stringify(defaultJewellery));
+      localStorage.setItem('anil_jewelleryData', JSON.stringify(defaultJewellery));
     }
   } catch (e) {
     console.error("Error parsing jewelleryData from localStorage, resetting to defaults:", e);
-    localStorage.removeItem('teja_jewelleryData');
+    localStorage.removeItem('anil_jewelleryData');
     parsedJewellery = defaultJewellery;
   }
 }

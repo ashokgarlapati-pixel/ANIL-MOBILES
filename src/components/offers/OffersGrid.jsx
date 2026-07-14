@@ -89,8 +89,8 @@ export default function OffersGrid({ selectedCategory, onViewDetails }) {
   };
 
   const handleEnquiry = (offer) => {
-    const waNumber = '917036356681'; // WhatsApp support: 7036356681
-    const text = `Hello Teja Digitals! I want to claim the Festival Offer for:
+    const waNumber = '919505028143'; // WhatsApp support: 7036356681
+    const text = `Hello Anil Mobiles! I want to claim the Festival Offer for:
 *${offer.name}* at the special price of *${offer.price}* (originally ${offer.originalPrice}, ${offer.discount}).
 Could you please confirm if this deal is still active in-store?`;
     const encoded = encodeURIComponent(text);

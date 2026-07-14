@@ -133,14 +133,14 @@ export default function MobilesHero() {
         </div>
 
         {/* Right Column: Premium Transparent Rotating Phone Showcase */}
-        <div className="lg:col-span-5 flex justify-center items-center relative min-h-[500px]">
+        <div className="lg:col-span-5 flex justify-center items-center relative min-h-[560px] sm:min-h-[580px]">
           {/* Soft studio vignette backdrop to keep the transparent phone's screen & lenses black in Light Mode */}
-          <div className="absolute w-44 h-80 rounded-full bg-black/95 dark:bg-black/30 blur-2xl pointer-events-none z-0" />
+          <div className="absolute w-64 h-[440px] sm:w-64 sm:h-[440px] lg:w-44 lg:h-80 rounded-full bg-black/95 dark:bg-black/30 blur-2xl pointer-events-none z-0" />
 
           {/* Bezel-free, transparent wrapper for the phone video */}
           <div 
             ref={mockupRef}
-            className="relative w-80 h-[500px] flex flex-col justify-center items-center overflow-visible z-10"
+            className="relative w-[340px] h-[560px] sm:w-[360px] sm:h-[580px] lg:w-80 lg:h-[500px] flex flex-col justify-center items-center overflow-visible z-10"
           >
             {/* Photorealistic Rotating Phone Video with removed black background */}
             <video
@@ -158,10 +158,10 @@ export default function MobilesHero() {
             {/* Screen Overlay Content: Clean, professional, and neat typography */}
             <div className="absolute bottom-2 inset-x-0 text-center z-20 pointer-events-none select-none flex flex-col items-center">
               <span className="text-[10px] font-sans tracking-[0.3em] text-slate-500 dark:text-slate-400 uppercase block mb-1">
-                TEJA DIGITALS
+                Anil Mobiles
               </span>
               <h2 className="text-2xl md:text-3xl font-display font-extrabold text-slate-900 dark:text-white tracking-[0.2em] uppercase">
-                TEJA MOBILES
+                ANIL MOBILES
               </h2>
               <div className="w-12 h-[2px] bg-gradient-to-r from-luxury-blue to-luxury-purple mt-2" />
             </div>

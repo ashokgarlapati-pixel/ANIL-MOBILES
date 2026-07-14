@@ -312,33 +312,6 @@ const categoriesData = [
     scene: <ElectronicsScene />,
   },
   {
-    id: 'furniture',
-    title: 'Furniture',
-    emoji: '🛋️',
-    tagline: 'Architectural forms & designer items',
-    accentColor: 'shadow-luxury-gold/20 hover:border-luxury-gold/30',
-    glowHex: 'rgba(230, 195, 92, 0.15)',
-    scene: <FurnitureScene />,
-  },
-  {
-    id: 'jewellery',
-    title: 'Jewellery',
-    emoji: '💍',
-    tagline: 'Crafted gold pieces & elite gemstones',
-    accentColor: 'shadow-luxury-gold/20 hover:border-luxury-gold/30',
-    glowHex: 'rgba(230, 195, 92, 0.15)',
-    scene: <JewelleryScene />,
-  },
-  {
-    id: 'fashion',
-    title: 'Fashion',
-    emoji: '👕',
-    tagline: 'Avant-garde luxury & dynamic fits',
-    accentColor: 'shadow-luxury-pink/20 hover:border-luxury-pink/30',
-    glowHex: 'rgba(255, 0, 127, 0.15)',
-    scene: <FashionScene />,
-  },
-  {
     id: 'offers',
     title: 'Offers',
     emoji: '🏷️',
@@ -670,12 +643,6 @@ export default function CategoryShowcase() {
                       navigate('/mobiles');
                     } else if (category.id === 'electronics') {
                       navigate('/electronics');
-                    } else if (category.id === 'furniture') {
-                      navigate('/furniture');
-                    } else if (category.id === 'jewellery') {
-                      navigate('/jewellery');
-                    } else if (category.id === 'fashion') {
-                      navigate('/fashion');
                     } else if (category.id === 'offers') {
                       navigate('/offers');
                     } else {

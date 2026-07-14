@@ -74,8 +74,8 @@ export default function ElectronicsGrid({ selectedCategory, onViewDetails }) {
   };
 
   const handleEnquiry = (product) => {
-    const waNumber = '917036356681'; // WhatsApp number: 7036356681
-    const text = `Hello Teja Digitals! I am interested in ordering the:
+    const waNumber = '919505028143'; // WhatsApp number: 7036356681
+    const text = `Hello Anil Mobiles! I am interested in ordering the:
 *${product.name}* (${product.price}) from your Electronics showroom catalog.
 Could you please provide details about availability and installation support?`;
     const encoded = encodeURIComponent(text);

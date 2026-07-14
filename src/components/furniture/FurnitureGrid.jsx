@@ -76,8 +76,8 @@ export default function FurnitureGrid({ selectedCategory, onViewDetails }) {
   };
 
   const handleOrder = (product) => {
-    const waNumber = '917036356681'; // WhatsApp support
-    const text = `Hello Teja Digitals! I am interested in ordering the:
+    const waNumber = '919505028143'; // WhatsApp support
+    const text = `Hello Anil Mobiles! I am interested in ordering the:
 *${product.name}* (${product.price}) from your Luxury Furniture showroom catalog.
 Please share customization choices and delivery schedule.`;
     const encoded = encodeURIComponent(text);

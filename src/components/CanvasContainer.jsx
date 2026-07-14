@@ -71,7 +71,7 @@ export default function CanvasContainer({ children, isLightTheme }) {
             width: '100%',
             height: '100%',
             pointerEvents: 'none',
-            zIndex: 999
+            zIndex: -1
           }}
           className="pointer-events-none"
           camera={{ position: [0, 0, 8], fov: 45 }}

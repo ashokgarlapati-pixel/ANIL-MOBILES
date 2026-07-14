@@ -32,12 +32,12 @@ export default function OffersContact() {
   }, []);
 
   const handleCall = () => {
-    window.open('tel:+919618229777', '_self'); // Call: 9618229777
+    window.open('tel:+919505028143', '_self'); // Call: 9618229777
   };
 
   const handleWhatsApp = () => {
-    const waNumber = '917036356681'; // WhatsApp: 7036356681
-    const text = "Hello Teja Digitals! I want to inquire about your active showroom festival offers and check stock availability.";
+    const waNumber = '919505028143'; // WhatsApp: 7036356681
+    const text = "Hello Anil Mobiles! I want to inquire about your active showroom festival offers and check stock availability.";
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
   };

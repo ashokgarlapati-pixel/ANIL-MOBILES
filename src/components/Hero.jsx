@@ -161,7 +161,7 @@ export default function Hero() {
           ref={titleRef}
           className="font-display font-black text-5xl md:text-8xl text-white tracking-[0.15em] uppercase select-none mb-6 drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
         >
-          TEJA <span className="text-gradient-gold font-normal">DIGITALS</span>
+          ANIL <span className="text-gradient-gold font-normal">MOBILES</span>
         </h1>
 
         {/* Luxury Subtitle */}
@@ -177,7 +177,7 @@ export default function Hero() {
           ref={tagsRef}
           className="text-xs md:text-sm font-medium tracking-[0.25em] text-slate-400 max-w-3xl mb-12 uppercase"
         >
-          Premium Mobiles <span className="text-luxury-blue">•</span> Electronics <span className="text-luxury-purple">•</span> Furniture <span className="text-luxury-gold">•</span> Jewellery <span className="text-luxury-blue">•</span> Fashion
+          Premium Mobiles <span className="text-luxury-blue">•</span> Electronics
         </p>
 
         {/* Interactive Buttons */}

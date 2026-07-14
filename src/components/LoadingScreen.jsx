@@ -82,9 +82,9 @@ export default function LoadingScreen({ onComplete }) {
                 xmlns="http://www.w3.org/2000/svg"
                 className="relative z-10 drop-shadow-[0_0_15px_rgba(0,240,255,0.4)]"
               >
-                {/* The "T" Path */}
+                {/* The "A" Path */}
                 <motion.path
-                  d="M20 25 H80 M50 25 V75"
+                  d="M20 75 L50 25 L80 75 M30 58 H70"
                   stroke="#00f0ff"
                   strokeWidth="6"
                   strokeLinecap="round"
@@ -92,9 +92,9 @@ export default function LoadingScreen({ onComplete }) {
                   animate={{ pathLength: 1, opacity: 1 }}
                   transition={{ duration: 1.8, ease: "easeInOut" }}
                 />
-                {/* The "D" Path */}
+                {/* The "M" Path */}
                 <motion.path
-                  d="M40 35 H60 C75 35, 75 65, 60 65 H40 V35 Z"
+                  d="M30 70 L30 35 L50 60 L70 35 L70 70"
                   stroke="#e6c35c"
                   strokeWidth="5"
                   strokeLinecap="round"
@@ -113,7 +113,7 @@ export default function LoadingScreen({ onComplete }) {
               transition={{ duration: 1, delay: 0.5 }}
               className="font-display font-bold text-2xl md:text-3xl text-white mb-2"
             >
-              TEJA DIGITALS
+              ANIL MOBILES
             </motion.h1>
 
             <motion.p
@@ -122,7 +122,7 @@ export default function LoadingScreen({ onComplete }) {
               transition={{ duration: 0.8, delay: 0.8 }}
               className="text-xs text-slate-400 tracking-[0.4em] uppercase mb-12"
             >
-              Futuristic Luxury Showroom
+              Premium Mobiles & Electronics
             </motion.p>
 
             {/* Elegant Progress Track */}

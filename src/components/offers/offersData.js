@@ -219,39 +219,39 @@ let parsedLimitedDeals = defaultLimitedDeals;
 if (typeof window !== 'undefined') {
   // Parse offersData
   try {
-    const storedOffers = localStorage.getItem('teja_offersData');
+    const storedOffers = localStorage.getItem('anil_offersData');
     if (storedOffers) {
       const parsed = JSON.parse(storedOffers);
       if (Array.isArray(parsed) && parsed.length > 0) {
         parsedOffers = parsed;
       } else {
-        localStorage.setItem('teja_offersData', JSON.stringify(defaultOffers));
+        localStorage.setItem('anil_offersData', JSON.stringify(defaultOffers));
       }
     } else {
-      localStorage.setItem('teja_offersData', JSON.stringify(defaultOffers));
+      localStorage.setItem('anil_offersData', JSON.stringify(defaultOffers));
     }
   } catch (e) {
     console.error("Error parsing offersData from localStorage, resetting to defaults:", e);
-    localStorage.removeItem('teja_offersData');
+    localStorage.removeItem('anil_offersData');
     parsedOffers = defaultOffers;
   }
 
   // Parse limitedDeals
   try {
-    const storedDeals = localStorage.getItem('teja_limitedDeals');
+    const storedDeals = localStorage.getItem('anil_limitedDeals');
     if (storedDeals) {
       const parsed = JSON.parse(storedDeals);
       if (Array.isArray(parsed) && parsed.length > 0) {
         parsedLimitedDeals = parsed;
       } else {
-        localStorage.setItem('teja_limitedDeals', JSON.stringify(defaultLimitedDeals));
+        localStorage.setItem('anil_limitedDeals', JSON.stringify(defaultLimitedDeals));
       }
     } else {
-      localStorage.setItem('teja_limitedDeals', JSON.stringify(defaultLimitedDeals));
+      localStorage.setItem('anil_limitedDeals', JSON.stringify(defaultLimitedDeals));
     }
   } catch (e) {
     console.error("Error parsing limitedDeals from localStorage, resetting to defaults:", e);
-    localStorage.removeItem('teja_limitedDeals');
+    localStorage.removeItem('anil_limitedDeals');
     parsedLimitedDeals = defaultLimitedDeals;
   }
 }

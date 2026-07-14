@@ -23,7 +23,7 @@ export default function MapSection() {
             allowFullScreen=""
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="TEJA DIGITALS Showroom Map"
+            title="Anil Mobiles Showroom Map"
           />
 
           {/* Floating Address Bar */}
@@ -34,7 +34,7 @@ export default function MapSection() {
                 Vuyyuru Showroom
               </h4>
               <p className="text-slate-400 font-sans text-xs font-light leading-relaxed">
-                TEJA DIGITALS, Katuru Rd, beside Reliance Mart, Vuyyuru, Andhra Pradesh 521165 (Chaitanya School Road)
+                OPP SBI BANK, Vuyyuru, Krishna District, Andhra Pradesh 521165
               </p>
             </div>
           </div>

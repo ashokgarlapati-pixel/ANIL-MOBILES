@@ -40,8 +40,8 @@ export default function JewelleryHero() {
   };
 
   const handleConsultation = () => {
-    const waNumber = '917036356681'; // Support Desk
-    const text = 'Hello Teja Digitals! I want to schedule a VIP showroom jewellery consultation or inquire about customization options.';
+    const waNumber = '919505028143'; // Support Desk
+    const text = 'Hello Anil Mobiles! I want to schedule a VIP showroom jewellery consultation or inquire about customization options.';
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
   };

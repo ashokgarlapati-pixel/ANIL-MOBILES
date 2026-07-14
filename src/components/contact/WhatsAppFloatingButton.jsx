@@ -4,8 +4,8 @@ import { motion } from 'framer-motion';
 
 export default function WhatsAppFloatingButton() {
   const handleClick = () => {
-    const waNumber = '917036356681'; // WhatsApp support: 7036356681
-    const text = "Hello Teja Digitals! I am browsing your showroom website and need quick help or product information.";
+    const waNumber = '919505028143';
+    const text = "Hello Anil Mobiles! I am browsing your showroom website and need quick help or product information.";
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
   };

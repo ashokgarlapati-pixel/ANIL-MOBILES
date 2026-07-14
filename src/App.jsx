@@ -10,9 +10,6 @@ import WhyChooseUs from './components/WhyChooseUs';
 import ContactSection from './components/ContactSection';
 import MobilesPage from './pages/MobilesPage';
 import ElectronicsPage from './pages/ElectronicsPage';
-import FurniturePage from './pages/FurniturePage';
-import JewelleryPage from './pages/JewelleryPage';
-import FashionPage from './pages/FashionPage';
 import OffersPage from './pages/OffersPage';
 import ContactPage from './pages/ContactPage';
 import WhatsAppFloatingButton from './components/contact/WhatsAppFloatingButton';
@@ -25,25 +22,15 @@ export default function App() {
   const location = useLocation();
   const isAdminPage = location.pathname === '/admin';
 
-  // Read initial theme from localStorage. Default to 'dark' if not set.
-  const [isLightTheme, setIsLightTheme] = useState(() => {
-    const saved = localStorage.getItem('theme');
-    return saved === 'light';
-  });
+  // Always use light (white) theme
+  const isLightTheme = true;
 
-  // Persist and apply the theme to the document element
+  // Apply white theme on mount
   useEffect(() => {
-    localStorage.setItem('theme', isLightTheme ? 'light' : 'dark');
-    if (isLightTheme) {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    } else {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    }
-  }, [isLightTheme]);
-
-  const toggleTheme = () => setIsLightTheme((prev) => !prev);
+    localStorage.setItem('theme', 'light');
+    document.documentElement.classList.add('light');
+    document.documentElement.classList.remove('dark');
+  }, []);
 
   // Scroll to top on route change (except when there's a hash, which we handle below)
   useEffect(() => {
@@ -66,18 +53,12 @@ export default function App() {
   }, [location]);
 
   return (
-    <div className={`relative min-h-screen ${
-      isLightTheme 
-        ? 'text-amber-950 selection:bg-luxury-gold/30 selection:text-amber-950' 
-        : 'text-white selection:bg-luxury-blue/30 selection:text-white'
-    } overflow-x-hidden`}>
-      {/* Solid Luxury Background Color Base */}
-      <div className={`fixed inset-0 -z-20 transition-colors duration-500 ${
-        isLightTheme ? 'bg-[#FAF6EE]' : 'bg-[#030305]'
-      }`} />
+    <div className={`relative min-h-screen text-amber-950 selection:bg-luxury-gold/30 selection:text-amber-950 overflow-x-hidden`}>
+      {/* Solid White Background */}
+      <div className="fixed inset-0 -z-20 transition-colors duration-500 bg-[#FAF6EE]" />
 
       {/* Fixed global background noise texture overlay for high-end cinematic paper/grain feel */}
-      <div className="fixed inset-0 bg-noise pointer-events-none z-30" />
+      <div className="fixed inset-0 bg-noise pointer-events-none -z-10" />
       
       {/* 
         Luxury Loading Screen: 
@@ -99,7 +80,7 @@ export default function App() {
         }`}
       >
         {/* Transparent Glassmorphism Header */}
-        {!isAdminPage && <Navbar isLightTheme={isLightTheme} toggleTheme={toggleTheme} />}
+        {!isAdminPage && <Navbar isLightTheme={isLightTheme} />}
         
         {/* Interactive Showroom Offers Modal */}
         {!isAdminPage && <OffersModal isOpen={isOffersOpen} onClose={() => setIsOffersOpen(false)} />}
@@ -131,9 +112,6 @@ export default function App() {
               } />
               <Route path="/mobiles" element={<MobilesPage />} />
               <Route path="/electronics" element={<ElectronicsPage />} />
-              <Route path="/furniture" element={<FurniturePage />} />
-              <Route path="/jewellery" element={<JewelleryPage />} />
-              <Route path="/fashion" element={<FashionPage />} />
               <Route path="/offers" element={<OffersPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/admin" element={<AdminPage />} />
